@@ -1,4 +1,5 @@
 import "./globals.css";
+import LeadPrefill from "../components/LeadPrefill";
 
 export const metadata = {
   title: "Remote Chiropractic Billing Services | MYRI Medical Billing",
@@ -93,6 +94,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
         />
+        <LeadPrefill />
         {children}
       </body>
     </html>
