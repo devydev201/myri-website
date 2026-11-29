@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://wkiopmdxpvidzptnqkes.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>MYRI Staff | Lead pipeline</title><link rel="stylesheet" href="/staff/style.css"></head><body>
-<header><div class="brand"><img src="/staff/myri-logo.png" alt="MYRI" width="64" height="50"><div><strong>MYRI Staff</strong><span>RevenueScan lead pipeline</span></div></div>
+<header><div class="brand"><img src="/staff/myri-logo.png" alt="MYRI" width="64" height="50"><div><strong>MYRI Staff</strong><span>Website lead pipeline</span></div></div>
 <div class="who"><span id="who"></span><button id="logout" class="ghost" hidden>Sign out</button></div></header>
 <main>
 <p id="message" role="status" aria-live="polite"></p>
@@ -24,14 +24,15 @@
 <div id="stages" class="stages" role="group" aria-label="Filter by stage"></div>
 <div class="filters"><label>Search<input id="search" type="search" placeholder="Name, practice, email…"></label>
 <label>Stage<select id="stageFilter"><option value="">All stages</option></select></label>
+<label>Source<select id="sourceFilter"><option value="">All sources</option></select></label>
 <label class="check"><input id="dueOnly" type="checkbox"> Due or overdue only</label></div>
-<div class="tableWrap"><table><thead><tr><th>Received</th><th>Practice</th><th>Contact</th><th>Software</th><th>Est. recoverable</th><th>Stage</th><th>Follow-up</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p id="empty" class="muted" hidden>No leads match. New RevenueScan leads appear here within a minute of being submitted.</p>
+<div class="tableWrap"><table><thead><tr><th>Received</th><th>Source</th><th>Practice</th><th>Contact</th><th>Software</th><th>Est. recoverable</th><th>Stage</th><th>Follow-up</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" class="muted" hidden>No leads match. New website form submissions appear here within a minute.</p>
 
 <section id="detail" hidden>
 <div class="row"><div><span class="eyebrow">Lead</span><h2 id="dPractice"></h2><p id="dWhen" class="muted"></p></div><button id="closeDetail" class="ghost">Close</button></div>
 <div class="grid2"><div><h3>Contact</h3><p id="dName"></p><p><a id="dEmail"></a></p><p><a id="dPhone"></a></p><p id="dContext" class="muted"></p></div>
-<div><h3>RevenueScan summary</h3><dl id="dSummary"></dl><p id="dFindings" class="muted"></p></div></div>
+<div><div id="dSummaryBox"><h3>RevenueScan summary</h3><dl id="dSummary"></dl><p id="dFindings" class="muted"></p></div><div id="dFormBox"><h3 id="dFormTitle">Form details</h3><dl id="dDetails"></dl><p id="dMessage" class="message"></p></div></div></div>
 <form id="editForm"><h3>Next step</h3><div class="filters">
 <label>Stage<select id="eStage"></select></label><label>Next action<select id="eAction"></select></label><label>Follow-up date<input id="eDue" type="date"></label></div>
 <label>Notes<textarea id="eNotes" rows="4" maxlength="4000"></textarea></label>

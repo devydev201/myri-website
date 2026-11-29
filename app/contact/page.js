@@ -5,6 +5,7 @@ import { RadialBarChart, RadialBar, PolarAngleAxis, ResponsiveContainer } from "
 import { Phone, Mail, MapPin, Lock, ChevronDown } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
 import { COLORS, SITE } from "../../lib/tokens";
 import AnimateOnView from "../../components/AnimateOnView";
@@ -156,6 +157,7 @@ export default function ContactPage() {
                 </div>
                 <div style={{ fontSize: 17, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>A chiropractic billing specialist will contact you within 24 hours.</div>
+                <RevenueScanNudge />
               </motion.div>
             ) : (
               <form
