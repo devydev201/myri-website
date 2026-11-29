@@ -33,9 +33,16 @@ function Block({ block }) {
     return (
       <p style={{ fontSize: 17, color: "#2a3b41", lineHeight: 1.8, margin: "0 0 20px" }}>
         {block.text}{" "}
-        <Link href={block.href} style={{ color: COLORS.teal, fontWeight: 600, textDecoration: "underline" }}>
-          {block.linkText}
-        </Link>
+        {block.href.startsWith("/revenuescan") ? (
+          // Static page outside the Next.js router: use a plain link for a full page load.
+          <a href={block.href} style={{ color: COLORS.teal, fontWeight: 600, textDecoration: "underline" }}>
+            {block.linkText}
+          </a>
+        ) : (
+          <Link href={block.href} style={{ color: COLORS.teal, fontWeight: 600, textDecoration: "underline" }}>
+            {block.linkText}
+          </Link>
+        )}
         {block.after || ""}
       </p>
     );
