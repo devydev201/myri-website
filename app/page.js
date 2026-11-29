@@ -627,6 +627,11 @@ export default function HomePage() {
               <MapPin size={14} color={COLORS.gray} style={{ flexShrink: 0, marginTop: 2 }} />
               Serving Lake Mary, Orlando, Sanford, Heathrow, Longwood, Altamonte Springs, Winter Park, Kissimmee, and all nationwide.
             </p>
+            <a href="/revenuescan" style={{ display: "block", marginTop: 18, padding: "16px 18px", borderRadius: 12, background: COLORS.navy, color: "#fff", textDecoration: "none" }}>
+              <div style={{ fontSize: 11.5, fontWeight: 700, color: "#7fd8c9", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 4 }}>Want numbers right now?</div>
+              <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>Try RevenueScan — our free, instant self-service revenue audit →</div>
+              <div style={{ fontSize: 13, color: "#cfe9e4", lineHeight: 1.6 }}>Enter your totals by payer and see how your collection rate, denial rate and aged A/R compare with industry benchmarks in about five minutes.</div>
+            </a>
           </div>
 
           <div style={{ background: "#fff", border: `1px solid ${COLORS.grayLight}`, borderRadius: 16, padding: 28, boxShadow: "0 8px 28px rgba(13,51,73,.08)" }}>
