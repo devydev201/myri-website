@@ -6,6 +6,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { ClipboardList, RefreshCw, Briefcase, Car, Building2, FileSignature, Search, Lock, CheckCircle2, ChevronDown, Globe, Smartphone, BarChart2, Ban, Hash, XCircle, MapPin } from "lucide-react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import RevenueScanNudge from "../components/RevenueScanNudge";
 import StatsStrip from "../components/StatsStrip";
 import { PromoBand } from "../components/CheatSheetPromo";
 import AnimateOnView from "../components/AnimateOnView";
@@ -289,6 +290,7 @@ export default function HomePage() {
                 <CheckCircle2 size={32} color={COLORS.teal} style={{ marginBottom: 10 }} />
                 <div style={{ fontSize: 14.5, fontWeight: 700, color: COLORS.navy, marginBottom: 6 }}>Request Received!</div>
                 <div style={{ fontSize: 12, color: COLORS.gray }}>We&apos;ll contact you within 24 hours.</div>
+                <RevenueScanNudge compact />
               </div>
             ) : (
               <form name="index-form-2" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleHeroSubmit}>
@@ -640,6 +642,7 @@ export default function HomePage() {
                 <CheckCircle2 size={40} color={COLORS.teal} style={{ marginBottom: 14 }} />
                 <div style={{ fontSize: 16, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Audit Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>We&apos;ll contact you within 24 hours.</div>
+                <RevenueScanNudge />
               </div>
             ) : (
               <form name="index-form-1" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleAuditSubmit}>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check, Download, FileText } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
 import { COLORS } from "../../lib/tokens";
 
@@ -125,6 +126,7 @@ export default function CheatSheetPage() {
               >
                 <Download size={18} aria-hidden="true" /> Download the PDF
               </a>
+              <RevenueScanNudge />
             </div>
           ) : (
             <form name="cheat-sheet-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit}>

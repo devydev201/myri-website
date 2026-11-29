@@ -6,6 +6,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, ResponsiveCo
 import { Phone, Mail, MapPin, CheckCircle2, Lock } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
 import StatsStrip from "../../components/StatsStrip";
 import AnimateOnView from "../../components/AnimateOnView";
@@ -260,6 +261,7 @@ export default function ClaimsPage() {
                 <CheckCircle2 size={40} color={COLORS.teal} style={{ marginBottom: 14 }} />
                 <div style={{ fontSize: 16, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Audit Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>A chiropractic billing specialist will contact you within 24 hours.</div>
+                <RevenueScanNudge />
               </motion.div>
             ) : (
               <form name="claims-form-1" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleClaimsSubmit}>

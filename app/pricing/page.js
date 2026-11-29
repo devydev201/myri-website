@@ -6,6 +6,7 @@ import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Tooltip,
 import { CheckCircle2, Phone, Mail, DollarSign, TrendingUp, Clock, Lock } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
 import { COLORS, SITE } from "../../lib/tokens";
 import AnimateOnView from "../../components/AnimateOnView";
@@ -323,6 +324,7 @@ export default function PricingPage() {
                 <CheckCircle2 size={40} color={COLORS.teal} style={{ marginBottom: 14 }} />
                 <div style={{ fontSize: 16, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Quote Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>We&apos;ll send your personalized pricing proposal within 24 hours.</div>
+                <RevenueScanNudge />
               </motion.div>
             ) : (
               <form name="pricing-form-1" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleQuoteSubmit}>
