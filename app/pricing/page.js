@@ -176,7 +176,7 @@ export default function PricingPage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .plans-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .plans-grid { grid-template-columns: 1fr !important; } }` }} />
 
           {/* TABLES */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28, marginBottom: 56 }} className="tables-grid">
@@ -207,7 +207,7 @@ export default function PricingPage() {
               </table>
             </div>
           </div>
-          <style>{`@media (max-width: 760px) { .tables-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 760px) { .tables-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -236,7 +236,7 @@ export default function PricingPage() {
             <img src="/images/stock/pexels-16282306-w800.jpg" alt="MYRI Medical Billing pricing compliance Lake Mary Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .compliance-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .compliance-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* PLAN COMPARISON CHART */}
@@ -277,7 +277,7 @@ export default function PricingPage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .save-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .save-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .save-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .save-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -371,13 +371,13 @@ export default function PricingPage() {
             )}
           </div>
         </div>
-        <style>{`@media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
-        `}</style>
+        ` }} />
       </section>
 
       <Footer />

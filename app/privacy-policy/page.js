@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
         pos="center center"
         heroClass="privacy-hero"
       />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 700px) {
           .privacy-hero-section { min-height: 340px !important; }
           .privacy-hero { background-position: center center !important; }
@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
         @media (max-width: 640px) { .toc-grid { grid-template-columns: 1fr; } }
         .safeguard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         @media (max-width: 700px) { .safeguard-grid { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
 
       <section style={{ padding: "52px 24px 72px" }}>
         <div style={{ maxWidth: 820, margin: "0 auto" }}>

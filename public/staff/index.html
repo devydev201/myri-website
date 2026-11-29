@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://wkiopmdxpvidzptnqkes.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>MYRI Staff | Lead pipeline</title><link rel="stylesheet" href="/staff/style.css"></head><body>
+<header><div class="brand"><img src="/staff/myri-logo.png" alt="MYRI" width="64" height="50"><div><strong>MYRI Staff</strong><span>RevenueScan lead pipeline</span></div></div>
+<div class="who"><span id="who"></span><button id="logout" class="ghost" hidden>Sign out</button></div></header>
+<main>
+<p id="message" role="status" aria-live="polite"></p>
+
+<section id="login" class="narrow"><h1>Staff sign in</h1><p>For MYRI team members only. An authenticator app is required.</p>
+<form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form></section>
+
+<section id="mfa" class="narrow" hidden><h1>Authenticator code</h1><p id="mfaInfo"></p>
+<button id="enroll" hidden>Set up authenticator</button>
+<div id="setup" hidden><p>In your authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…), add an account manually and enter this setup key:</p><p id="secret" class="secret"></p></div>
+<label id="factorLabel" hidden>Authenticator<select id="factor"></select></label>
+<form id="verifyForm" hidden><label>Six-digit code<input id="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label><button>Verify</button></form></section>
+
+<section id="noAccess" class="narrow" hidden><h1>No staff access</h1><p>This account is signed in but is not a MYRI team member. Ask the account owner to add you.</p></section>
+
+<div id="app" hidden>
+<div class="row"><h1>Lead pipeline</h1><div class="actions"><button id="refresh" class="ghost">Refresh</button><button id="export" class="ghost">Export CSV</button></div></div>
+<div id="metrics" class="cards"></div>
+<div id="stages" class="stages" role="group" aria-label="Filter by stage"></div>
+<div class="filters"><label>Search<input id="search" type="search" placeholder="Name, practice, email…"></label>
+<label>Stage<select id="stageFilter"><option value="">All stages</option></select></label>
+<label class="check"><input id="dueOnly" type="checkbox"> Due or overdue only</label></div>
+<div class="tableWrap"><table><thead><tr><th>Received</th><th>Practice</th><th>Contact</th><th>Software</th><th>Est. recoverable</th><th>Stage</th><th>Follow-up</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" class="muted" hidden>No leads match. New RevenueScan leads appear here within a minute of being submitted.</p>
+
+<section id="detail" hidden>
+<div class="row"><div><span class="eyebrow">Lead</span><h2 id="dPractice"></h2><p id="dWhen" class="muted"></p></div><button id="closeDetail" class="ghost">Close</button></div>
+<div class="grid2"><div><h3>Contact</h3><p id="dName"></p><p><a id="dEmail"></a></p><p><a id="dPhone"></a></p><p id="dContext" class="muted"></p></div>
+<div><h3>RevenueScan summary</h3><dl id="dSummary"></dl><p id="dFindings" class="muted"></p></div></div>
+<form id="editForm"><h3>Next step</h3><div class="filters">
+<label>Stage<select id="eStage"></select></label><label>Next action<select id="eAction"></select></label><label>Follow-up date<input id="eDue" type="date"></label></div>
+<label>Notes<textarea id="eNotes" rows="4" maxlength="4000"></textarea></label>
+<button id="save">Save</button> <span id="saveMsg" role="status"></span><p id="readOnly" class="muted" hidden>Your role can view leads but not edit them.</p></form>
+</section>
+</div>
+</main>
+<footer>Contact details and practice totals only, never patient information. Signed-in sessions end after 15 minutes of inactivity.</footer>
+<script type="module" src="/staff/app.js"></script></body></html>

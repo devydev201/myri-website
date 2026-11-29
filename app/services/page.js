@@ -218,7 +218,7 @@ export default function ServicesPage() {
             </div>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 760px) { .remote-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 760px) { .remote-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* SERVICE BLOCKS */}
@@ -267,14 +267,14 @@ export default function ServicesPage() {
             </motion.div>
           ))}
         </div>
-        <style>{`@media (max-width: 860px) { .service-block { grid-template-columns: 1fr !important; } .service-block > div { order: unset !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .service-block { grid-template-columns: 1fr !important; } .service-block > div { order: unset !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
           .img-anim-wrap:hover .img-anim { animation-play-state: running; }
-        `}</style>
+        ` }} />
       </section>
 
       {/* SERVICE MIX CHART */}
@@ -295,7 +295,7 @@ export default function ServicesPage() {
               <AnimateOnView height={320}><ServiceMixChart /></AnimateOnView>
             </div>
           </motion.div>
-          <style>{`@media (max-width: 860px) { .mix-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .mix-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 

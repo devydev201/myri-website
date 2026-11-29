@@ -134,7 +134,7 @@ export default function PartnersPage() {
         pos="center 30%"
         heroClass="partners-hero"
       />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 700px) {
           .partners-hero-section { min-height: 460px !important; }
           .partners-hero {
@@ -142,7 +142,7 @@ export default function PartnersPage() {
             background-position: 60% center !important;
           }
         }
-      `}</style>
+      ` }} />
 
       {/* INTRO */}
       <section style={{ padding: "64px 24px" }}>
@@ -182,7 +182,7 @@ export default function PartnersPage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .roles-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .roles-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -208,7 +208,7 @@ export default function PartnersPage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .why-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .why-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr !important; } }` }} />
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "center", marginTop: 56 }} className="earnings-split">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
@@ -226,7 +226,7 @@ export default function PartnersPage() {
               <PartnerEarningsChart />
             </div>
           </div>
-          <style>{`@media (max-width: 860px) { .earnings-split { grid-template-columns: 1fr !important; gap: 28px !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .earnings-split { grid-template-columns: 1fr !important; gap: 28px !important; } }` }} />
         </div>
       </section>
 
@@ -250,7 +250,7 @@ export default function PartnersPage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 780px) { .how-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 780px) { .how-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
