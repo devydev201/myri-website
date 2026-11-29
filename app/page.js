@@ -336,7 +336,7 @@ export default function HomePage() {
             )}
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr !important; } .hero-bg { background-position: center top !important; background-size: 100% auto !important; background-repeat: no-repeat !important; background-color: #0D3349 !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr !important; } .hero-bg { background-position: center top !important; background-size: 100% auto !important; background-repeat: no-repeat !important; background-color: #0D3349 !important; } }` }} />
       </section>
 
       <StatsStrip stats={HOME_STATS} />
@@ -382,7 +382,7 @@ export default function HomePage() {
             </div>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .welcome-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .welcome-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* 100% REMOTE */}
@@ -426,7 +426,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <style>{`@media (max-width: 860px) { .remote-grid { grid-template-columns: 1fr !important; } } @media (max-width: 480px) { .remote-cards { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .remote-grid { grid-template-columns: 1fr !important; } } @media (max-width: 480px) { .remote-cards { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* WHY DIFFERENT */}
@@ -456,7 +456,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -473,7 +473,7 @@ export default function HomePage() {
             <AnimateOnView><PricingChart /></AnimateOnView>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .data-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .data-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* SERVICES */}
@@ -509,7 +509,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .services-photo-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .services-photo-grid { grid-template-columns: 1fr !important; } }` }} />
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }} className="services-grid">
             {SERVICES.map((s, i) => (
@@ -525,7 +525,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .services-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .services-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -561,10 +561,10 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <style>{`
+          <style dangerouslySetInnerHTML={{ __html: `
             @media (max-width: 860px) { .steps-grid { grid-template-columns: 1fr 1fr !important; } .steps-connector-wrap .steps-connector-bg, .steps-connector-wrap .steps-connector-anim { display: none; } }
             @media (max-width: 540px) { .steps-grid { grid-template-columns: 1fr !important; } }
-          `}</style>
+          ` }} />
         </div>
       </section>
 
@@ -592,7 +592,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 900px) { .expertise-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .expertise-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .expertise-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .expertise-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -670,14 +670,14 @@ export default function HomePage() {
             )}
           </div>
         </div>
-        <style>{`@media (max-width: 860px) { .audit-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .audit-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
           .img-anim-wrap:hover .img-anim { animation-play-state: running; }
-        `}</style>
+        ` }} />
       </section>
 
       {/* FAQ */}

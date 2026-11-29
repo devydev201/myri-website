@@ -222,7 +222,7 @@ export default function ContactPage() {
             )}
           </motion.div>
         </div>
-        <style>{`@media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* FAQ */}
@@ -248,7 +248,7 @@ export default function ContactPage() {
               {FAQS.map((f, i) => <FAQItem key={f.q} q={f.q} a={f.a} defaultOpen={i === 0} />)}
             </div>
           </div>
-          <style>{`@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 

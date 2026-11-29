@@ -139,7 +139,7 @@ export default function ClaimsPage() {
             <img src="/images/stock/pexels-5327921-w800.jpg" alt="Chiropractic claim submission process Florida MYRI Medical Billing" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* FOLLOW-UP SECTION */}
@@ -175,7 +175,7 @@ export default function ClaimsPage() {
             </Link>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col-rev { grid-template-columns: 1fr !important; } .order-2-mobile { order: -1; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col-rev { grid-template-columns: 1fr !important; } .order-2-mobile { order: -1; } }` }} />
       </section>
 
       {/* FOLLOW-UP FOCUS CHART */}
@@ -221,7 +221,7 @@ export default function ClaimsPage() {
             <img src="/images/stock/pexels-669623-w800.jpg" alt="Benefits of chiropractic claim billing with MYRI Medical Billing Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col-3 { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col-3 { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* CONTACT CTA + FORM */}
@@ -294,13 +294,13 @@ export default function ClaimsPage() {
             )}
           </div>
         </div>
-        <style>{`@media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
-        `}</style>
+        ` }} />
       </section>
 
       <Footer />

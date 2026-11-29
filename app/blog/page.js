@@ -77,9 +77,9 @@ export default function BlogIndex() {
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .blog-card:hover { box-shadow: 0 12px 30px rgba(13,51,73,.1); transform: translateY(-3px); }
-      `}</style>
+      ` }} />
 
       <Footer />
     </div>

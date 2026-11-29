@@ -114,7 +114,7 @@ export default function RCMPage() {
             <img src="/images/stock/pexels-8297447-w800.jpg" alt="Chiropractic revenue cycle management RCM process Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* 7-STEP PROCESS */}
@@ -154,7 +154,7 @@ export default function RCMPage() {
               ))}
             </div>
           </div>
-          <style>{`@media (max-width: 900px) { .process-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .process-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -187,14 +187,14 @@ export default function RCMPage() {
             <img src="/images/stock/pexels-1143521-w800.jpg" alt="MYRI Medical Billing why choose us for chiropractic RCM Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col-2 { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col-2 { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
           .img-anim-wrap:hover .img-anim { animation-play-state: running; }
-        `}</style>
+        ` }} />
       </section>
 
 
