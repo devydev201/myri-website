@@ -6,6 +6,7 @@ import { CheckCircle2, Phone } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
+import RevenueScanCallout from "../../components/RevenueScanCallout";
 import StatsStrip from "../../components/StatsStrip";
 import AnimateOnView from "../../components/AnimateOnView";
 import { COLORS, SITE } from "../../lib/tokens";
@@ -81,6 +82,11 @@ export default function RCMPage() {
         pos="center 20%"
       />
       <StatsStrip stats={STATS} />
+      <div style={{ padding: "0 24px" }}>
+        <RevenueScanCallout heading="See where your revenue cycle stands today">
+          Run our free chiropractic billing audit: your net collection rate, claim denial rate and A/R over 90 days compared with industry benchmarks, in about five minutes.
+        </RevenueScanCallout>
+      </div>
 
       {/* WHAT IS RCM */}
       <section style={{ padding: "64px 24px" }}>

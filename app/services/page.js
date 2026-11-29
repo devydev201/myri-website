@@ -6,6 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
+import RevenueScanCallout from "../../components/RevenueScanCallout";
 import StatsStrip from "../../components/StatsStrip";
 import AnimateOnView from "../../components/AnimateOnView";
 import { COLORS } from "../../lib/tokens";
@@ -189,6 +190,9 @@ export default function ServicesPage() {
             100% remotely to practices in all 50 states.
           </p>
         </div>
+        <RevenueScanCallout heading="Not sure which services you need?">
+          Start with our free chiropractic billing audit. It compares your collection rate, denial rate and aged A/R with industry benchmarks, so you can see where help would pay off.
+        </RevenueScanCallout>
       </section>
 
       {/* REMOTE HIGHLIGHT */}

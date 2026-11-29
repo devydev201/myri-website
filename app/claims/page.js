@@ -8,6 +8,7 @@ import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
+import RevenueScanCallout from "../../components/RevenueScanCallout";
 import StatsStrip from "../../components/StatsStrip";
 import AnimateOnView from "../../components/AnimateOnView";
 import { COLORS, SITE } from "../../lib/tokens";
@@ -106,6 +107,11 @@ export default function ClaimsPage() {
         pos="center 25%"
       />
       <StatsStrip stats={STATS} />
+      <div style={{ padding: "0 24px" }}>
+        <RevenueScanCallout heading="How does your claim denial rate compare?">
+          The industry average is 5–10%, and the target is below 5%. Our free RevenueScan audit shows your denial rate by payer, your denied balances still unpaid and your A/R over 90 days.
+        </RevenueScanCallout>
+      </div>
 
       {/* SUBMISSION PROCESS */}
       <section style={{ padding: "64px 24px" }}>
