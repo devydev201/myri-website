@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Linkedin, Facebook, Mail, Link2, Check, FileText } from "lucide-react";
 import Nav from "../../../components/Nav";
 import Footer from "../../../components/Footer";
+import RevenueScanCallout from "../../../components/RevenueScanCallout";
 import { COLORS } from "../../../lib/tokens";
 
 function formatDate(d) {
@@ -292,6 +293,10 @@ export default function PostView({ post, author, related = [] }) {
             </ul>
           </nav>
         )}
+
+        <RevenueScanCallout heading="Check your own billing numbers">
+          RevenueScan is our free chiropractic billing audit: enter totals by payer and see your collection rate, claim denial rate and A/R over 90 days against industry benchmarks.
+        </RevenueScanCallout>
 
         {/* CTA */}
         <div
