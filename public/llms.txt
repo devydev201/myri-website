@@ -17,9 +17,11 @@ Key facts:
 - [About](https://myrimedicalbilling.com/about): who MYRI is
 - [FAQ](https://myrimedicalbilling.com/faq): common questions about outsourcing chiropractic billing
 - [Contact](https://myrimedicalbilling.com/contact): request the free billing review
+- [RevenueScan](https://myrimedicalbilling.com/revenuescan): free self-service chiropractic billing audit (collection rate, denial rate, A/R over 90 days)
 
 ## Guides
 
+- [Check Your Chiropractic Billing in 5 Minutes with RevenueScan](https://myrimedicalbilling.com/blog/free-chiropractic-billing-check-revenuescan)
 - [7 Years of Chiropractic Billing: The Lessons That Get Practices Paid](https://myrimedicalbilling.com/blog/lessons-from-7-years-of-chiropractic-billing)
 - [Florida PIP Billing for Chiropractors: The 14-Day Rule, EMC, and Getting Paid](https://myrimedicalbilling.com/blog/florida-pip-billing-for-chiropractors)
 - [How to Choose a Chiropractic Billing Company: A Buyer's Checklist](https://myrimedicalbilling.com/blog/how-to-choose-a-chiropractic-billing-company)
