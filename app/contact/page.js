@@ -108,7 +108,7 @@ export default function ContactPage() {
             {[
               { Icon: Phone, label: "Phone", val: SITE.phone, href: SITE.phoneHref },
               { Icon: Mail, label: "Email", val: SITE.email, href: SITE.emailHref },
-              { Icon: MapPin, label: "Location", val: SITE.address, href: null },
+              { Icon: MapPin, label: "Mailing address", val: SITE.address, href: null },
             ].map((item, i) => (
               <div key={item.label} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "14px 0", borderBottom: i < 2 ? "1px solid rgba(255,255,255,.08)" : "none" }}>
                 <div style={{ width: 38, height: 38, background: "rgba(42,157,143,.25)", border: "1px solid rgba(42,157,143,.3)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>

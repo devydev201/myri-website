@@ -48,10 +48,10 @@ const businessSchema = {
   },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "",
+    streetAddress: "3311 W Lake Mary Blvd",
     addressLocality: "Lake Mary",
     addressRegion: "FL",
-    postalCode: "32746",
+    postalCode: "32746-6030",
     addressCountry: "US",
   },
   areaServed: {

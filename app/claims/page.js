@@ -252,7 +252,7 @@ export default function ClaimsPage() {
                   <Mail size={14} /> {SITE.email}
                 </a>
                 <span style={{ display: "flex", alignItems: "center", gap: 8, color: COLORS.gray, fontSize: 13.5 }}>
-                  <MapPin size={14} /> {SITE.address}
+                  <MapPin size={14} /> Mailing address: {SITE.address}
                 </span>
               </div>
             </div>

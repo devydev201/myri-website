@@ -1,6 +1,6 @@
 # MYRI Medical Billing
 
-> MYRI Medical Billing is a billing company that works only with chiropractic practices. Based in Lake Mary, Florida, it serves chiropractors remotely and works inside the practice's existing EHR (ChiroTouch, Jane App, ECLIPSE, Genesis, ChiroFusion, DrChrono, Tebra/Kareo, and others).
+> MYRI Medical Billing is a billing company that works only with chiropractic practices. Based in Lake Mary, Florida (mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030), it serves chiropractors remotely and works inside the practice's existing EHR (ChiroTouch, Jane App, ECLIPSE, Genesis, ChiroFusion, DrChrono, Tebra/Kareo, and others).
 
 Key facts:
 - Specialty: chiropractic billing only.
