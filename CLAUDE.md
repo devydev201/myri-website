@@ -13,4 +13,13 @@ Charles asks for.
 - **Context7 MCP** (`.mcp.json`): current documentation for Next.js 14, React, Framer Motion,
   Recharts, Netlify and the rest. Check it before writing code against a library's API, and ask for
   the Next.js 14 docs specifically, since newer versions changed things.
+- **frontend-design** (`.claude/skills/frontend-design`, from anthropics/skills, Apache 2.0): for new pages
+  and redesigns, so the site looks intentionally designed rather than generic. Keep MYRI's existing
+  colors, logo and tone unless Charles asks for a change.
+- **Chrome DevTools MCP** (`.mcp.json` → `.claude/bin/chrome-devtools-mcp.sh`): a hidden Chrome inside the
+  Codespace, never Charles's own browser. Use it on the local dev server or a Netlify preview to check
+  console errors, page speed (performance traces), forms and mobile layout before a change goes to
+  `staging`. If its tools are missing, run `bash .claude/bin/setup-chrome.sh` once, then restart Claude.
+- **skill-creator** (`.claude/skills/skill-creator`, from anthropics/skills, Apache 2.0): when Charles
+  repeats the same task (blog posts, cold-email drafts, page updates), offer to turn it into a skill.
 - Marketing and SEO skills in `.claude/skills` (coreyhaines31/marketingskills) for copy, SEO and offers.
