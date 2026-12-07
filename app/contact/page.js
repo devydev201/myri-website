@@ -5,6 +5,7 @@ import { RadialBarChart, RadialBar, PolarAngleAxis, ResponsiveContainer } from "
 import { Phone, Mail, MapPin, Lock, ChevronDown } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
 import { COLORS, SITE } from "../../lib/tokens";
 import AnimateOnView from "../../components/AnimateOnView";
@@ -107,7 +108,7 @@ export default function ContactPage() {
             {[
               { Icon: Phone, label: "Phone", val: SITE.phone, href: SITE.phoneHref },
               { Icon: Mail, label: "Email", val: SITE.email, href: SITE.emailHref },
-              { Icon: MapPin, label: "Location", val: SITE.address, href: null },
+              { Icon: MapPin, label: "Mailing address", val: SITE.address, href: null },
             ].map((item, i) => (
               <div key={item.label} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "14px 0", borderBottom: i < 2 ? "1px solid rgba(255,255,255,.08)" : "none" }}>
                 <div style={{ width: 38, height: 38, background: "rgba(42,157,143,.25)", border: "1px solid rgba(42,157,143,.3)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -156,6 +157,7 @@ export default function ContactPage() {
                 </div>
                 <div style={{ fontSize: 17, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>A chiropractic billing specialist will contact you within 24 hours.</div>
+                <RevenueScanNudge />
               </motion.div>
             ) : (
               <form
@@ -167,7 +169,7 @@ export default function ContactPage() {
               >
                 <input type="hidden" name="form-name" value="contact-form-1" />
                 <input type="hidden" name="bot-field" style={{ display: "none" }} />
-                <h3 style={{ fontFamily: "Georgia, serif", fontSize: 19, color: COLORS.navy, marginBottom: 6 }}>Request a Free Chiropractic Billing Audit</h3>
+                <h2 style={{ fontFamily: "Georgia, serif", fontSize: 19, color: COLORS.navy, marginTop: 0, marginBottom: 6 }}>Request a Free Chiropractic Billing Audit</h2>
                 <p style={{ fontSize: 12.5, color: COLORS.gray, marginBottom: 20 }}>
                   Fill out the form below and a chiropractic billing specialist will contact you within 24 hours. All
                   forms are submitted securely to {SITE.email}.
@@ -222,7 +224,7 @@ export default function ContactPage() {
             )}
           </motion.div>
         </div>
-        <style>{`@media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* FAQ */}
@@ -248,7 +250,7 @@ export default function ContactPage() {
               {FAQS.map((f, i) => <FAQItem key={f.q} q={f.q} a={f.a} defaultOpen={i === 0} />)}
             </div>
           </div>
-          <style>{`@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 

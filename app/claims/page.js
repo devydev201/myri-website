@@ -6,7 +6,9 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, ResponsiveCo
 import { Phone, Mail, MapPin, CheckCircle2, Lock } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
+import RevenueScanCallout from "../../components/RevenueScanCallout";
 import StatsStrip from "../../components/StatsStrip";
 import AnimateOnView from "../../components/AnimateOnView";
 import { COLORS, SITE } from "../../lib/tokens";
@@ -105,6 +107,11 @@ export default function ClaimsPage() {
         pos="center 25%"
       />
       <StatsStrip stats={STATS} />
+      <div style={{ padding: "0 24px" }}>
+        <RevenueScanCallout heading="How does your claim denial rate compare?">
+          The industry average is 5–10%, and the target is below 5%. Our free RevenueScan audit shows your denial rate by payer, your denied balances still unpaid and your A/R over 90 days.
+        </RevenueScanCallout>
+      </div>
 
       {/* SUBMISSION PROCESS */}
       <section style={{ padding: "64px 24px" }}>
@@ -136,10 +143,10 @@ export default function ClaimsPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
             className="img-anim-wrap" style={{ borderRadius: 18, overflow: "hidden", boxShadow: "0 16px 40px rgba(13,51,73,.18)" }}>
-            <img src="https://images.pexels.com/photos/5327921/pexels-photo-5327921.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chiropractic claim submission process Florida MYRI Medical Billing" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+            <img src="/images/stock/pexels-5327921-w800.jpg" alt="Chiropractic claim submission process Florida MYRI Medical Billing" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* FOLLOW-UP SECTION */}
@@ -147,7 +154,7 @@ export default function ClaimsPage() {
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 44, alignItems: "center" }} className="two-col-rev">
           <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
             className="img-anim-wrap order-2-mobile" style={{ borderRadius: 18, overflow: "hidden", boxShadow: "0 16px 40px rgba(13,51,73,.18)" }}>
-            <img src="https://images.pexels.com/photos/7108757/pexels-photo-7108757.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Proactive chiropractic claim follow-up denial management Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+            <img src="/images/stock/pexels-7108757-w800.jpg" alt="Proactive chiropractic claim follow-up denial management Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, color: COLORS.teal, letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 10 }}>Proactive Chiropractic Claim Follow-Up & Denial Management</div>
@@ -175,7 +182,7 @@ export default function ClaimsPage() {
             </Link>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col-rev { grid-template-columns: 1fr !important; } .order-2-mobile { order: -1; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col-rev { grid-template-columns: 1fr !important; } .order-2-mobile { order: -1; } }` }} />
       </section>
 
       {/* FOLLOW-UP FOCUS CHART */}
@@ -218,10 +225,10 @@ export default function ClaimsPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
             className="img-anim-wrap" style={{ borderRadius: 18, overflow: "hidden", boxShadow: "0 16px 40px rgba(13,51,73,.18)" }}>
-            <img src="https://images.pexels.com/photos/669623/pexels-photo-669623.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Benefits of chiropractic claim billing with MYRI Medical Billing Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+            <img src="/images/stock/pexels-669623-w800.jpg" alt="Benefits of chiropractic claim billing with MYRI Medical Billing Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col-3 { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col-3 { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* CONTACT CTA + FORM */}
@@ -245,7 +252,7 @@ export default function ClaimsPage() {
                   <Mail size={14} /> {SITE.email}
                 </a>
                 <span style={{ display: "flex", alignItems: "center", gap: 8, color: COLORS.gray, fontSize: 13.5 }}>
-                  <MapPin size={14} /> {SITE.address}
+                  <MapPin size={14} /> Mailing address: {SITE.address}
                 </span>
               </div>
             </div>
@@ -260,6 +267,7 @@ export default function ClaimsPage() {
                 <CheckCircle2 size={40} color={COLORS.teal} style={{ marginBottom: 14 }} />
                 <div style={{ fontSize: 16, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Audit Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>A chiropractic billing specialist will contact you within 24 hours.</div>
+                <RevenueScanNudge />
               </motion.div>
             ) : (
               <form name="claims-form-1" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleClaimsSubmit}>
@@ -294,13 +302,13 @@ export default function ClaimsPage() {
             )}
           </div>
         </div>
-        <style>{`@media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
-        `}</style>
+        ` }} />
       </section>
 
       <Footer />

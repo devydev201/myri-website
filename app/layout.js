@@ -1,9 +1,24 @@
 import "./globals.css";
+import LeadPrefill from "../components/LeadPrefill";
 
 export const metadata = {
-  title: "MYRI Medical Billing | Remote Chiropractic Billing | All 50 States",
+  title: "Remote Chiropractic Billing Services | MYRI Medical Billing",
   description:
-    "MYRI Medical Billing — dedicated remote chiropractic billing specialists headquartered in Lake Mary, FL, serving practices nationwide. 97% first-pass claim approval rate, HIPAA-compliant, 100% remote.",
+    "Chiropractic-only billing company in Lake Mary, FL, serving practices remotely. Claims, denials, Medicare compliance, and A/R, inside the EHR you already use.",
+  metadataBase: new URL("https://myrimedicalbilling.com"),
+  openGraph: {
+    images: [{ url: "https://myrimedicalbilling.com/og-image.png", width: 1200, height: 630, alt: "MYRI Medical Billing: chiropractic billing, done right" }],
+    title: "Remote Chiropractic Billing Services | MYRI Medical Billing",
+    description:
+      "Chiropractic-only billing company in Lake Mary, FL, serving practices remotely. Claims, denials, Medicare compliance, and A/R, inside the EHR you already use.",
+    url: "https://myrimedicalbilling.com",
+    siteName: "MYRI Medical Billing",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://myrimedicalbilling.com/og-image.png"],
+  },
 };
 
 export const viewport = {
@@ -33,10 +48,10 @@ const businessSchema = {
   },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "",
+    streetAddress: "3311 W Lake Mary Blvd",
     addressLocality: "Lake Mary",
     addressRegion: "FL",
-    postalCode: "32746",
+    postalCode: "32746-6030",
     addressCountry: "US",
   },
   areaServed: {
@@ -46,6 +61,8 @@ const businessSchema = {
   founder: {
     "@type": "Person",
     name: "Myriangeliz Fraguada",
+    jobTitle: "Founder",
+    url: "https://myrimedicalbilling.com/about",
   },
   priceRange: "$$",
   medicalSpecialty: "Chiropractic",
@@ -56,6 +73,9 @@ const businessSchema = {
     "Personal injury and PIP billing",
     "Chiropractic denial management",
     "Revenue cycle management",
+    "Medicare ABN and GA, GZ, GY modifiers",
+    "Chiropractic credentialing",
+    "ChiroTouch, Jane App, ECLIPSE, and Genesis billing",
   ],
 };
 
@@ -74,6 +94,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
         />
+        <LeadPrefill />
         {children}
       </body>
     </html>

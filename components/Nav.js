@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { COLORS, SITE, NAV_LINKS } from "../lib/tokens";
+import { PromoBar, CHEAT_SHEET_HREF } from "./CheatSheetPromo";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -11,6 +12,8 @@ export default function Nav() {
   const navRef = useRef(null);
   const btnRef = useRef(null);
   const logoRef = useRef(null);
+  const rowRef = useRef(null);
+  const brandTextRef = useRef(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -20,16 +23,31 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
+    // Show the full desktop menu only when it actually fits; otherwise hide the brand text next to the
+    // logo, and if it still does not fit, fall back to the hamburger menu. Prevents buttons being cut off.
     const applyLayout = () => {
-      const mobile = window.innerWidth <= 1060;
-      if (navRef.current) navRef.current.style.display = mobile ? "none" : "flex";
-      if (btnRef.current) btnRef.current.style.display = mobile ? "block" : "none";
-      if (logoRef.current) {
-        logoRef.current.style.width = mobile ? "84px" : "126px";
-        logoRef.current.style.height = mobile ? "67px" : "100px";
-      }
+      const row = rowRef.current, nav = navRef.current, btn = btnRef.current, logo = logoRef.current, brand = brandTextRef.current;
+      if (!row || !nav || !btn) return;
+      const fits = () => row.scrollWidth <= row.clientWidth;
+      const setMobile = (mobile) => {
+        nav.style.display = mobile ? "none" : "flex";
+        btn.style.display = mobile ? "block" : "none";
+        if (logo) {
+          logo.style.width = mobile ? "84px" : "126px";
+          logo.style.height = mobile ? "67px" : "100px";
+        }
+      };
+      if (brand) brand.style.display = "block";
+      if (window.innerWidth <= 1060) { setMobile(true); return; }
+      setMobile(false);
+      if (fits()) return;
+      if (brand) brand.style.display = "none";
+      if (fits()) return;
+      if (brand) brand.style.display = "block";
+      setMobile(true);
     };
     applyLayout();
+    document.fonts?.ready?.then(applyLayout);
     window.addEventListener("resize", applyLayout);
     return () => window.removeEventListener("resize", applyLayout);
   }, []);
@@ -50,9 +68,11 @@ export default function Nav() {
         transition: "all .3s ease",
       }}
     >
+      {pathname !== CHEAT_SHEET_HREF && <PromoBar />}
       <div
+        ref={rowRef}
         style={{
-          maxWidth: 1240,
+          maxWidth: 1400,
           margin: "0 auto",
           padding: "0 18px",
           height: 120,
@@ -71,7 +91,7 @@ export default function Nav() {
             height={100}
             style={{ width: 126, height: 100, objectFit: "contain", flexShrink: 0 }}
           />
-          <div style={{ flexShrink: 0 }}>
+          <div ref={brandTextRef} style={{ flexShrink: 0 }}>
             <div style={{ fontWeight: 700, fontSize: 15.5, color: COLORS.navy, fontFamily: "Georgia, serif", whiteSpace: "nowrap" }}>
               {SITE.name}
             </div>
@@ -79,7 +99,7 @@ export default function Nav() {
           </div>
         </Link>
 
-        <nav ref={navRef} style={{ display: "none", alignItems: "center", gap: 14, flexWrap: "nowrap", whiteSpace: "nowrap" }}>
+        <nav ref={navRef} style={{ display: "none", alignItems: "center", gap: 12, flexWrap: "nowrap", whiteSpace: "nowrap" }}>
           {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
@@ -94,6 +114,20 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
+          <a
+            href="/revenuescan"
+            style={{
+              border: `1.5px solid ${COLORS.teal}`,
+              color: COLORS.teal,
+              padding: "6.5px 12px",
+              borderRadius: 9,
+              fontSize: 12.5,
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            RevenueScan
+          </a>
           <Link
             href="/contact"
             style={{
@@ -177,6 +211,21 @@ export default function Nav() {
                   {l.label}
                 </Link>
               ))}
+              <a
+                href="/revenuescan"
+                style={{
+                  marginTop: 10,
+                  border: `1.5px solid ${COLORS.teal}`,
+                  color: COLORS.teal,
+                  padding: "11px",
+                  borderRadius: 8,
+                  textAlign: "center",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                }}
+              >
+                Free RevenueScan: instant revenue audit
+              </a>
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}

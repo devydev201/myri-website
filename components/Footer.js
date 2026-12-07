@@ -23,6 +23,8 @@ const COLS = [
       { label: "Pricing", href: "/pricing" },
       { label: "Contact Us", href: "/contact" },
       { label: "Free Billing Audit", href: "/contact" },
+      { label: "Free Medicare Cheat Sheet", href: "/medicare-cheat-sheet" },
+      { label: "Blog", href: "/blog" },
       { label: "FAQ", href: "/faq" },
       { label: "Privacy Policy", href: "/privacy-policy" },
     ],
@@ -74,7 +76,7 @@ export default function Footer() {
               <a href={SITE.emailHref} style={{ fontSize: 11.5, color: "rgba(255,255,255,.6)", textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
                 <Mail size={13} color="rgba(255,255,255,.6)" /> {SITE.email}
               </a>
-              <span style={{ fontSize: 11.5, color: "rgba(255,255,255,.6)", display: "flex", alignItems: "center", gap: 6 }}><MapPin size={13} color="rgba(255,255,255,.6)" /> {SITE.address}</span>
+              <span style={{ fontSize: 11.5, color: "rgba(255,255,255,.6)", display: "flex", alignItems: "center", gap: 6 }}><MapPin size={13} color="rgba(255,255,255,.6)" /> Mailing address: {SITE.address}</span>
             </div>
           </div>
           {COLS.map((col) => (
@@ -114,10 +116,10 @@ export default function Footer() {
             color: "rgba(255,255,255,.35)",
           }}
         >
-          © 2026 MYRI Medical Billing LLC · All rights reserved. · Lake Mary, FL (HQ) 32746
+          © 2026 MYRI Medical Billing LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
         </div>
         <p style={{ fontSize: 9.5, color: "rgba(255,255,255,.25)", lineHeight: 1.6, marginTop: 14, textAlign: "center" }}>
-          MYRI Medical Billing LLC — Remote Chiropractic Billing Services | Lake Mary, FL 32746 | Phone: (321)
+          MYRI Medical Billing LLC — Remote Chiropractic Billing Services | Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030 | Phone: (321)
           414-1896 | info@myrimedicalbilling.com | Serving chiropractic practices across all 50 states via 100% remote,
           HIPAA-compliant billing. No office visit required. Remote onboarding in 5 business days. Specializing in
           CPT 98940, 98941, 98942, Medicare chiropractic billing, personal injury billing, chiropractic denial

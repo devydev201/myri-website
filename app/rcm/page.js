@@ -6,6 +6,7 @@ import { CheckCircle2, Phone } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
+import RevenueScanCallout from "../../components/RevenueScanCallout";
 import StatsStrip from "../../components/StatsStrip";
 import AnimateOnView from "../../components/AnimateOnView";
 import { COLORS, SITE } from "../../lib/tokens";
@@ -81,6 +82,11 @@ export default function RCMPage() {
         pos="center 20%"
       />
       <StatsStrip stats={STATS} />
+      <div style={{ padding: "0 24px" }}>
+        <RevenueScanCallout heading="See where your revenue cycle stands today">
+          Run our free chiropractic billing audit: your net collection rate, claim denial rate and A/R over 90 days compared with industry benchmarks, in about five minutes.
+        </RevenueScanCallout>
+      </div>
 
       {/* WHAT IS RCM */}
       <section style={{ padding: "64px 24px" }}>
@@ -111,10 +117,10 @@ export default function RCMPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
             className="img-anim-wrap" style={{ borderRadius: 18, overflow: "hidden", boxShadow: "0 16px 40px rgba(13,51,73,.18)" }}>
-            <img src="https://images.pexels.com/photos/8297447/pexels-photo-8297447.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chiropractic revenue cycle management RCM process Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+            <img src="/images/stock/pexels-8297447-w800.jpg" alt="Chiropractic revenue cycle management RCM process Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* 7-STEP PROCESS */}
@@ -129,7 +135,7 @@ export default function RCMPage() {
                 — managed by dedicated billing specialists who know chiropractic billing inside and out.
               </p>
               <div className="img-anim-wrap" style={{ borderRadius: 14, overflow: "hidden", boxShadow: "0 8px 24px rgba(13,51,73,.12)", marginBottom: 20 }}>
-                <img src="https://images.pexels.com/photos/9034966/pexels-photo-9034966.jpeg?auto=compress&cs=tinysrgb&w=800" alt="MYRI comprehensive chiropractic RCM process diagram" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+                <img src="/images/stock/pexels-9034966-w800.jpg" alt="MYRI comprehensive chiropractic RCM process diagram" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
               </div>
               <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
                 style={{ background: "#fff", border: `1px solid ${COLORS.grayLight}`, borderRadius: 16, padding: 20, boxShadow: "0 8px 28px rgba(13,51,73,.06)" }}>
@@ -154,7 +160,7 @@ export default function RCMPage() {
               ))}
             </div>
           </div>
-          <style>{`@media (max-width: 900px) { .process-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .process-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -184,17 +190,17 @@ export default function RCMPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
             className="img-anim-wrap" style={{ borderRadius: 18, overflow: "hidden", boxShadow: "0 16px 40px rgba(13,51,73,.18)" }}>
-            <img src="https://images.pexels.com/photos/1143521/pexels-photo-1143521.jpeg?auto=compress&cs=tinysrgb&w=800" alt="MYRI Medical Billing why choose us for chiropractic RCM Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+            <img src="/images/stock/pexels-1143521-w800.jpg" alt="MYRI Medical Billing why choose us for chiropractic RCM Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .two-col-2 { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .two-col-2 { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
           .img-anim-wrap:hover .img-anim { animation-play-state: running; }
-        `}</style>
+        ` }} />
       </section>
 
 
