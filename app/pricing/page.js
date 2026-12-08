@@ -6,6 +6,7 @@ import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Tooltip,
 import { CheckCircle2, Phone, Mail, DollarSign, TrendingUp, Clock, Lock } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import RevenueScanNudge from "../../components/RevenueScanNudge";
 import PageHero from "../../components/PageHero";
 import { COLORS, SITE } from "../../lib/tokens";
 import AnimateOnView from "../../components/AnimateOnView";
@@ -13,7 +14,7 @@ import AnimateOnView from "../../components/AnimateOnView";
 const PLANS = [
   {
     name: "Percentage-Based",
-    amount: "3.5–5%",
+    amount: "4–6%",
     period: "of collected revenue",
     features: [
       "Performance-aligned pricing model",
@@ -176,7 +177,7 @@ export default function PricingPage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .plans-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .plans-grid { grid-template-columns: 1fr !important; } }` }} />
 
           {/* TABLES */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28, marginBottom: 56 }} className="tables-grid">
@@ -187,7 +188,7 @@ export default function PricingPage() {
                   <tr><th style={thStyle}>Pricing Model</th><th style={thStyle}>Description</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td style={tdStyle}><strong>Percentage-Based</strong></td><td style={tdStyle}>A percentage of your monthly collected chiropractic revenue — typically 3.5–5% depending on volume and services.</td></tr>
+                  <tr><td style={tdStyle}><strong>Percentage-Based</strong></td><td style={tdStyle}>A percentage of your monthly collected chiropractic revenue — typically 4–6% depending on volume and services.</td></tr>
                   <tr style={{ background: "#F8FAFA" }}><td style={tdStyle}><strong>Per-Claim Pricing</strong></td><td style={tdStyle}>A flat fee for each chiropractic claim processed — ideal for practices with predictable, stable volume.</td></tr>
                   <tr><td style={tdStyle}><strong>Comprehensive Plan</strong></td><td style={tdStyle}>Bundled services for a fixed monthly fee — includes all billing, credentialing, and support services.</td></tr>
                 </tbody>
@@ -207,7 +208,7 @@ export default function PricingPage() {
               </table>
             </div>
           </div>
-          <style>{`@media (max-width: 760px) { .tables-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 760px) { .tables-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -233,10 +234,10 @@ export default function PricingPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
             className="img-anim-wrap" style={{ borderRadius: 18, overflow: "hidden", boxShadow: "0 16px 40px rgba(13,51,73,.18)" }}>
-            <img src="https://images.pexels.com/photos/16282306/pexels-photo-16282306.jpeg?auto=compress&cs=tinysrgb&w=800" alt="MYRI Medical Billing pricing compliance Lake Mary Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
+            <img src="/images/stock/pexels-16282306-w800.jpg" alt="MYRI Medical Billing pricing compliance Lake Mary Florida" className="img-anim" style={{ width: "100%", objectFit: "cover", display: "block" }} />
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .compliance-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .compliance-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* PLAN COMPARISON CHART */}
@@ -277,7 +278,7 @@ export default function PricingPage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .save-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .save-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .save-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .save-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -323,6 +324,7 @@ export default function PricingPage() {
                 <CheckCircle2 size={40} color={COLORS.teal} style={{ marginBottom: 14 }} />
                 <div style={{ fontSize: 16, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Quote Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>We&apos;ll send your personalized pricing proposal within 24 hours.</div>
+                <RevenueScanNudge />
               </motion.div>
             ) : (
               <form name="pricing-form-1" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleQuoteSubmit}>
@@ -371,13 +373,13 @@ export default function PricingPage() {
             )}
           </div>
         </div>
-        <style>{`@media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
-        `}</style>
+        ` }} />
       </section>
 
       <Footer />

@@ -6,7 +6,9 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { ClipboardList, RefreshCw, Briefcase, Car, Building2, FileSignature, Search, Lock, CheckCircle2, ChevronDown, Globe, Smartphone, BarChart2, Ban, Hash, XCircle, MapPin } from "lucide-react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import RevenueScanNudge from "../components/RevenueScanNudge";
 import StatsStrip from "../components/StatsStrip";
+import { PromoBand } from "../components/CheatSheetPromo";
 import AnimateOnView from "../components/AnimateOnView";
 import { COLORS } from "../lib/tokens";
 
@@ -288,6 +290,7 @@ export default function HomePage() {
                 <CheckCircle2 size={32} color={COLORS.teal} style={{ marginBottom: 10 }} />
                 <div style={{ fontSize: 14.5, fontWeight: 700, color: COLORS.navy, marginBottom: 6 }}>Request Received!</div>
                 <div style={{ fontSize: 12, color: COLORS.gray }}>We&apos;ll contact you within 24 hours.</div>
+                <RevenueScanNudge compact />
               </div>
             ) : (
               <form name="index-form-2" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleHeroSubmit}>
@@ -335,10 +338,15 @@ export default function HomePage() {
             )}
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr !important; } .hero-bg { background-position: center top !important; background-size: 100% auto !important; background-repeat: no-repeat !important; background-color: #0D3349 !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr !important; } .hero-bg { background-position: center top !important; background-size: 100% auto !important; background-repeat: no-repeat !important; background-color: #0D3349 !important; } }` }} />
       </section>
 
       <StatsStrip stats={HOME_STATS} />
+
+      {/* FREE CHEAT SHEET */}
+      <section style={{ padding: "40px 24px 0" }}>
+        <PromoBand />
+      </section>
 
       {/* WELCOME */}
       <section style={{ padding: "64px 24px" }}>
@@ -368,7 +376,7 @@ export default function HomePage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ position: "relative" }}>
             <div className="img-anim-wrap" style={{ borderRadius: 18, overflow: "hidden", boxShadow: "0 16px 40px rgba(13,51,73,.18)" }}>
-              <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800" alt="MYRI Medical Billing chiropractic billing team Lake Mary Florida" className="img-anim" style={{ width: "100%", display: "block" }} />
+              <img src="/images/stock/pexels-3184291-w800.jpg" alt="MYRI Medical Billing chiropractic billing team Lake Mary Florida" className="img-anim" style={{ width: "100%", display: "block" }} />
             </div>
             <div style={{ position: "absolute", bottom: -16, left: -16, background: COLORS.teal, color: "#fff", borderRadius: 14, padding: "16px 20px", boxShadow: "0 8px 24px rgba(0,0,0,.2)" }}>
               <div style={{ fontFamily: "Georgia, serif", fontSize: 26, lineHeight: 1 }}>100%</div>
@@ -376,7 +384,7 @@ export default function HomePage() {
             </div>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .welcome-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .welcome-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* 100% REMOTE */}
@@ -420,7 +428,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <style>{`@media (max-width: 860px) { .remote-grid { grid-template-columns: 1fr !important; } } @media (max-width: 480px) { .remote-cards { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .remote-grid { grid-template-columns: 1fr !important; } } @media (max-width: 480px) { .remote-cards { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* WHY DIFFERENT */}
@@ -450,7 +458,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .why-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -467,7 +475,7 @@ export default function HomePage() {
             <AnimateOnView><PricingChart /></AnimateOnView>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 860px) { .data-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .data-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* SERVICES */}
@@ -484,9 +492,9 @@ export default function HomePage() {
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16, marginBottom: 18 }} className="services-photo-grid">
             {[
-              { href: "/services", img: "https://images.pexels.com/photos/6592561/pexels-photo-6592561.jpeg?auto=compress&cs=tinysrgb&w=800", alt: "Chiropractic billing and coding specialist reviewing insurance claims Florida", name: "Chiropractic Billing & Coding (CPT 98940–98942)", desc: "Expert coding across all chiropractic CPT codes. Every claim pre-audited before submission for a 97%+ first-pass approval rate." },
-              { href: "/rcm", img: "https://images.pexels.com/photos/8297417/pexels-photo-8297417.jpeg?auto=compress&cs=tinysrgb&w=800", alt: "Revenue cycle management for chiropractic practice", name: "Chiropractic Revenue Cycle Management (RCM)", desc: "End-to-end RCM — from patient eligibility through claim submission, payment posting, and AR follow-up with full analytics." },
-              { href: "/claims", img: "https://images.pexels.com/photos/8117462/pexels-photo-8117462.jpeg?auto=compress&cs=tinysrgb&w=800", alt: "Chiropractic claim submission and follow-up Florida", name: "Chiropractic Claim Submission & AR Follow-Up", desc: "Electronic claims submitted within 24–48 hours. Systematic AR follow-up until every chiropractic claim is paid in full." },
+              { href: "/services", img: "/images/stock/pexels-6592561-w800.jpg", alt: "Chiropractic billing and coding specialist reviewing insurance claims Florida", name: "Chiropractic Billing & Coding (CPT 98940–98942)", desc: "Expert coding across all chiropractic CPT codes. Every claim pre-audited before submission for a 97%+ first-pass approval rate." },
+              { href: "/rcm", img: "/images/stock/pexels-8297417-w800.jpg", alt: "Revenue cycle management for chiropractic practice", name: "Chiropractic Revenue Cycle Management (RCM)", desc: "End-to-end RCM — from patient eligibility through claim submission, payment posting, and AR follow-up with full analytics." },
+              { href: "/claims", img: "/images/stock/pexels-8117462-w800.jpg", alt: "Chiropractic claim submission and follow-up Florida", name: "Chiropractic Claim Submission & AR Follow-Up", desc: "Electronic claims submitted within 24–48 hours. Systematic AR follow-up until every chiropractic claim is paid in full." },
             ].map((s, i) => (
               <motion.div key={s.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }}
                 transition={{ delay: i * 0.08, duration: 0.5 }} whileHover={{ y: -6 }}>
@@ -503,7 +511,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .services-photo-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .services-photo-grid { grid-template-columns: 1fr !important; } }` }} />
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }} className="services-grid">
             {SERVICES.map((s, i) => (
@@ -519,7 +527,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 860px) { .services-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .services-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -555,10 +563,10 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <style>{`
+          <style dangerouslySetInnerHTML={{ __html: `
             @media (max-width: 860px) { .steps-grid { grid-template-columns: 1fr 1fr !important; } .steps-connector-wrap .steps-connector-bg, .steps-connector-wrap .steps-connector-anim { display: none; } }
             @media (max-width: 540px) { .steps-grid { grid-template-columns: 1fr !important; } }
-          `}</style>
+          ` }} />
         </div>
       </section>
 
@@ -586,7 +594,7 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
-          <style>{`@media (max-width: 900px) { .expertise-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .expertise-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .expertise-grid { grid-template-columns: 1fr 1fr !important; } } @media (max-width: 540px) { .expertise-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 
@@ -621,6 +629,11 @@ export default function HomePage() {
               <MapPin size={14} color={COLORS.gray} style={{ flexShrink: 0, marginTop: 2 }} />
               Serving Lake Mary, Orlando, Sanford, Heathrow, Longwood, Altamonte Springs, Winter Park, Kissimmee, and all nationwide.
             </p>
+            <a href="/revenuescan" style={{ display: "block", marginTop: 18, padding: "16px 18px", borderRadius: 12, background: COLORS.navy, color: "#fff", textDecoration: "none" }}>
+              <div style={{ fontSize: 11.5, fontWeight: 700, color: "#7fd8c9", letterSpacing: ".1em", textTransform: "uppercase", marginBottom: 4 }}>Want numbers right now?</div>
+              <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>Try RevenueScan — our free, instant self-service revenue audit →</div>
+              <div style={{ fontSize: 13, color: "#cfe9e4", lineHeight: 1.6 }}>Enter your totals by payer and see how your collection rate, denial rate and aged A/R compare with industry benchmarks in about five minutes.</div>
+            </a>
           </div>
 
           <div style={{ background: "#fff", border: `1px solid ${COLORS.grayLight}`, borderRadius: 16, padding: 28, boxShadow: "0 8px 28px rgba(13,51,73,.08)" }}>
@@ -629,6 +642,7 @@ export default function HomePage() {
                 <CheckCircle2 size={40} color={COLORS.teal} style={{ marginBottom: 14 }} />
                 <div style={{ fontSize: 16, fontWeight: 700, color: COLORS.navy, marginBottom: 8 }}>Audit Request Received!</div>
                 <div style={{ fontSize: 13, color: COLORS.gray }}>We&apos;ll contact you within 24 hours.</div>
+                <RevenueScanNudge />
               </div>
             ) : (
               <form name="index-form-1" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleAuditSubmit}>
@@ -659,14 +673,14 @@ export default function HomePage() {
             )}
           </div>
         </div>
-        <style>{`@media (max-width: 860px) { .audit-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .audit-grid { grid-template-columns: 1fr !important; } .form-row { grid-template-columns: 1fr !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
           .img-anim-wrap:hover .img-anim { animation-play-state: running; }
-        `}</style>
+        ` }} />
       </section>
 
       {/* FAQ */}

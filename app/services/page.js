@@ -6,6 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
+import RevenueScanCallout from "../../components/RevenueScanCallout";
 import StatsStrip from "../../components/StatsStrip";
 import AnimateOnView from "../../components/AnimateOnView";
 import { COLORS } from "../../lib/tokens";
@@ -40,7 +41,7 @@ const SERVICES = [
       "Obtain and track pre-authorizations and referrals",
       "PIP and personal injury coverage verification for auto accident patients",
     ],
-    img: "https://images.pexels.com/photos/6248984/pexels-photo-6248984.jpeg?auto=compress&cs=tinysrgb&w=800",
+    img: "/images/stock/pexels-6248984-w800.jpg",
   },
   {
     tag: "Payments",
@@ -52,7 +53,7 @@ const SERVICES = [
       "Underpayment identification and recovery",
       "Patient payment posting and balance reconciliation",
     ],
-    img: "https://images.pexels.com/photos/8085931/pexels-photo-8085931.jpeg?auto=compress&cs=tinysrgb&w=800",
+    img: "/images/stock/pexels-8085931-w800.jpg",
   },
   {
     tag: "Denials",
@@ -64,7 +65,7 @@ const SERVICES = [
       "Medical necessity appeal letters with clinical documentation support",
       "Payer escalation and peer-to-peer review coordination",
     ],
-    img: "https://images.pexels.com/photos/7821674/pexels-photo-7821674.jpeg?auto=compress&cs=tinysrgb&w=800",
+    img: "/images/stock/pexels-7821674-w800.jpg",
   },
   {
     tag: "Patient Billing",
@@ -76,7 +77,7 @@ const SERVICES = [
       "Payment plan coordination and tracking",
       "Patient responsibility calculation after insurance adjudication",
     ],
-    img: "https://images.pexels.com/photos/4269274/pexels-photo-4269274.jpeg?auto=compress&cs=tinysrgb&w=800",
+    img: "/images/stock/pexels-4269274-w800.jpg",
   },
   {
     tag: "Analytics",
@@ -88,7 +89,7 @@ const SERVICES = [
       "AR aging analysis with recovery prioritization",
       "Custom reports tailored to your practice's key performance metrics",
     ],
-    img: "https://images.pexels.com/photos/6476588/pexels-photo-6476588.jpeg?auto=compress&cs=tinysrgb&w=800",
+    img: "/images/stock/pexels-6476588-w800.jpg",
   },
   {
     tag: "Credentialing",
@@ -100,7 +101,7 @@ const SERVICES = [
       "Group and individual NPI enrollment",
       "Credentialing status monitoring and follow-up",
     ],
-    img: "https://images.pexels.com/photos/7567533/pexels-photo-7567533.jpeg?auto=compress&cs=tinysrgb&w=800",
+    img: "/images/stock/pexels-7567533-w800.jpg",
   },
   {
     tag: "Compliance",
@@ -124,7 +125,7 @@ const SERVICES = [
       "Regular claim status updates and proactive communication from your billing specialist",
       "Regular billing performance review calls with your team",
     ],
-    img: "https://images.pexels.com/photos/8866726/pexels-photo-8866726.jpeg?auto=compress&cs=tinysrgb&w=800",
+    img: "/images/stock/pexels-8866726-w800.jpg",
   },
 ];
 
@@ -189,6 +190,9 @@ export default function ServicesPage() {
             100% remotely to practices in all 50 states.
           </p>
         </div>
+        <RevenueScanCallout heading="Not sure which services you need?">
+          Start with our free chiropractic billing audit. It compares your collection rate, denial rate and aged A/R with industry benchmarks, so you can see where help would pay off.
+        </RevenueScanCallout>
       </section>
 
       {/* REMOTE HIGHLIGHT */}
@@ -218,7 +222,7 @@ export default function ServicesPage() {
             </div>
           </motion.div>
         </div>
-        <style>{`@media (max-width: 760px) { .remote-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 760px) { .remote-grid { grid-template-columns: 1fr !important; } }` }} />
       </section>
 
       {/* SERVICE BLOCKS */}
@@ -267,14 +271,14 @@ export default function ServicesPage() {
             </motion.div>
           ))}
         </div>
-        <style>{`@media (max-width: 860px) { .service-block { grid-template-columns: 1fr !important; } .service-block > div { order: unset !important; } }
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .service-block { grid-template-columns: 1fr !important; } .service-block > div { order: unset !important; } }
           @keyframes imgPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
           .img-anim { animation: imgPulse 5s ease-in-out infinite; }
           .img-anim-wrap { position: relative; overflow: hidden; }
           .img-anim-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 25%,rgba(42,157,143,.16) 50%,transparent 75%); transform:translateX(-100%); transition:transform 0.7s ease; pointer-events:none; }
           .img-anim-wrap:hover::after { transform:translateX(100%); }
           .img-anim-wrap:hover .img-anim { animation-play-state: running; }
-        `}</style>
+        ` }} />
       </section>
 
       {/* SERVICE MIX CHART */}
@@ -295,7 +299,7 @@ export default function ServicesPage() {
               <AnimateOnView height={320}><ServiceMixChart /></AnimateOnView>
             </div>
           </motion.div>
-          <style>{`@media (max-width: 860px) { .mix-grid { grid-template-columns: 1fr !important; } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 860px) { .mix-grid { grid-template-columns: 1fr !important; } }` }} />
         </div>
       </section>
 

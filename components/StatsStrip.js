@@ -33,7 +33,7 @@ export default function StatsStrip({ stats }) {
           </motion.div>
         ))}
       </div>
-      <style>{`@media (max-width: 700px) { .stats-grid { grid-template-columns: 1fr 1fr !important; } }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 700px) { .stats-grid { grid-template-columns: 1fr 1fr !important; } }` }} />
     </div>
   );
 }
