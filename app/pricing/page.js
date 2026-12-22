@@ -220,7 +220,7 @@ export default function PricingPage() {
             <h2 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(22px,2.6vw,28px)", color: COLORS.navy, margin: "0 0 16px" }}>Every Plan Includes <em>Full HIPAA Compliance</em> and Data Security</h2>
             <p style={{ fontSize: 14, color: COLORS.gray, lineHeight: 1.82, marginBottom: 20 }}>
               Regardless of which pricing model you choose, every MYRI Medical Billing service includes full HIPAA
-              compliance, advanced data security, and 100% protection of your patients&apos; protected health
+              compliance, advanced data security, and strong safeguards for your patients&apos; protected health
               information (PHI).
             </p>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -333,15 +333,15 @@ export default function PricingPage() {
                 <h3 style={{ fontFamily: "Georgia, serif", fontSize: 18, color: COLORS.navy, marginBottom: 6 }}>Request a Custom Quote</h3>
                 <p style={{ fontSize: 12.5, color: COLORS.gray, marginBottom: 18 }}>Tell us about your practice and we&apos;ll send a personalized pricing proposal within 24 hours.</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
-                  <div><label style={labelStyle}>First Name *</label><input name="first_name" required style={inputStyle} placeholder="Mark" /></div>
-                  <div><label style={labelStyle}>Last Name *</label><input name="last_name" required style={inputStyle} placeholder="Smith" /></div>
+                  <div><label style={labelStyle}>First Name *</label><input aria-label="First Name" name="first_name" required style={inputStyle} placeholder="Mark" /></div>
+                  <div><label style={labelStyle}>Last Name *</label><input aria-label="Last Name" name="last_name" required style={inputStyle} placeholder="Smith" /></div>
                 </div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Phone Number *</label><input name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Email Address *</label><input name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input aria-label="Practice Name" name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Phone Number *</label><input aria-label="Phone Number" name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Email Address *</label><input aria-label="Email Address" name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Monthly Claim Volume</label>
-                  <select name="claim_volume" style={inputStyle} defaultValue="">
+                  <select aria-label="Monthly Claim Volume" name="claim_volume" style={inputStyle} defaultValue="">
                     <option value="">Select range...</option>
                     <option>Under 100 claims/mo</option>
                     <option>100–300 claims/mo</option>
@@ -351,7 +351,7 @@ export default function PricingPage() {
                 </div>
                 <div style={{ marginBottom: 16 }}>
                   <label style={labelStyle}>Services Needed</label>
-                  <select name="services_needed" style={inputStyle} defaultValue="">
+                  <select aria-label="Services Needed" name="services_needed" style={inputStyle} defaultValue="">
                     <option value="">Select primary service...</option>
                     <option>Full-Service Billing (All-Inclusive)</option>
                     <option>Claims Billing & Coding Only</option>
@@ -363,12 +363,13 @@ export default function PricingPage() {
                 </div>
                 <div style={{ marginBottom: 16 }}>
                   <label style={labelStyle}>Additional Notes</label>
-                  <textarea name="additional_notes" rows={3} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} placeholder="Anything else we should know about your practice or billing needs?" />
+                  <textarea aria-label="Additional Notes" name="additional_notes" rows={3} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} placeholder="Anything else we should know about your practice or billing needs?" />
                 </div>
                 <button type="submit" disabled={quoteSubmitting} style={{ width: "100%", background: COLORS.teal, color: "#fff", border: "none", padding: 13, borderRadius: 9, fontWeight: 600, fontSize: 14, cursor: quoteSubmitting ? "default" : "pointer", opacity: quoteSubmitting ? 0.7 : 1 }}>
                   {quoteSubmitting ? "Sending..." : "Request My Custom Quote →"}
                 </button>
                 <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", marginTop: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}><Lock size={11} color={COLORS.gray} /> HIPAA-compliant · No obligation · Response within 24 hours</p>
+                <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", margin: "6px 0 0", lineHeight: 1.5 }}>We use your information only to respond to your request and never sell it. See our <Link href="/privacy-policy" style={{ color: COLORS.teal, textDecoration: "underline" }}>Privacy Policy</Link>.</p>
               </form>
             )}
           </div>

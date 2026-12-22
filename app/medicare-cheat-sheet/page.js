@@ -138,15 +138,15 @@ export default function CheatSheetPage() {
               </p>
               <div style={{ marginBottom: 14 }}>
                 <label htmlFor="cs-first" style={labelStyle}>First name</label>
-                <input id="cs-first" name="first_name" autoComplete="given-name" style={inputStyle} />
+                <input aria-label="First name" id="cs-first" name="first_name" autoComplete="given-name" style={inputStyle} />
               </div>
               <div style={{ marginBottom: 14 }}>
                 <label htmlFor="cs-email" style={labelStyle}>Work email *</label>
-                <input id="cs-email" name="email" type="email" required autoComplete="email" style={inputStyle} />
+                <input aria-label="Work email" id="cs-email" name="email" type="email" required autoComplete="email" style={inputStyle} />
               </div>
               <div style={{ marginBottom: 18 }}>
                 <label htmlFor="cs-practice" style={labelStyle}>Practice name</label>
-                <input id="cs-practice" name="practice_name" autoComplete="organization" style={inputStyle} />
+                <input aria-label="Practice name" id="cs-practice" name="practice_name" autoComplete="organization" style={inputStyle} />
               </div>
               <button
                 type="submit"

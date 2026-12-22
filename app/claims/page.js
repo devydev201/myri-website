@@ -276,15 +276,15 @@ export default function ClaimsPage() {
                 <h3 style={{ fontFamily: "Georgia, serif", fontSize: 18, color: COLORS.navy, marginBottom: 6 }}>Request a Free Claim Audit</h3>
                 <p style={{ fontSize: 12.5, color: COLORS.gray, marginBottom: 18 }}>Tell us about your practice and we&apos;ll show you how to get claims paid faster.</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }} className="form-row">
-                  <div><label style={labelStyle}>First Name *</label><input name="first_name" required style={inputStyle} placeholder="Mark" /></div>
-                  <div><label style={labelStyle}>Last Name *</label><input name="last_name" required style={inputStyle} placeholder="Smith" /></div>
+                  <div><label style={labelStyle}>First Name *</label><input aria-label="First Name" name="first_name" required style={inputStyle} placeholder="Mark" /></div>
+                  <div><label style={labelStyle}>Last Name *</label><input aria-label="Last Name" name="last_name" required style={inputStyle} placeholder="Smith" /></div>
                 </div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Phone Number *</label><input name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Email Address *</label><input name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input aria-label="Practice Name" name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Phone Number *</label><input aria-label="Phone Number" name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Email Address *</label><input aria-label="Email Address" name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
                 <div style={{ marginBottom: 18 }}>
                   <label style={labelStyle}>Biggest Billing Challenge</label>
-                  <select name="billing_challenge" style={inputStyle} defaultValue="">
+                  <select aria-label="Biggest Billing Challenge" name="billing_challenge" style={inputStyle} defaultValue="">
                     <option value="">Select your main challenge...</option>
                     <option>Too many claim denials</option>
                     <option>Slow payment from payers</option>
@@ -298,6 +298,7 @@ export default function ClaimsPage() {
                   {claimsSubmitting ? "Sending..." : "Get My Free Claim Audit →"}
                 </button>
                 <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", marginTop: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}><Lock size={11} color={COLORS.gray} /> HIPAA-compliant · No obligation · Response within 24 hours</p>
+                <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", margin: "6px 0 0", lineHeight: 1.5 }}>We use your information only to respond to your request and never sell it. See our <Link href="/privacy-policy" style={{ color: COLORS.teal, textDecoration: "underline" }}>Privacy Policy</Link>.</p>
               </form>
             )}
           </div>
