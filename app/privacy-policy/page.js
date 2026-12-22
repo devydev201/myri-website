@@ -6,8 +6,8 @@ import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import { COLORS, SITE } from "../../lib/tokens";
 
-const EFFECTIVE_DATE = "August 10, 2026";
-const LAST_UPDATED = "August 10, 2026";
+const EFFECTIVE_DATE = "December 22, 2026";
+const LAST_UPDATED = "December 22, 2026";
 
 const TOC = [
   { id: "scope", label: "Scope of this policy" },
@@ -15,7 +15,7 @@ const TOC = [
   { id: "use", label: "How we use information" },
   { id: "phi", label: "PHI & Business Associate role" },
   { id: "share", label: "When we share information" },
-  { id: "cookies", label: "Cookies & analytics" },
+  { id: "cookies", label: "Cookies & site storage" },
   { id: "security", label: "Data security" },
   { id: "retention", label: "Data retention" },
   { id: "rights", label: "Your choices & rights" },
@@ -143,16 +143,16 @@ export default function PrivacyPolicyPage() {
           <H2 id="share">5. When we share information</H2>
           <p style={pStyle}>We do not share website-collected personal information with third parties except:</p>
           <ul style={{ paddingLeft: 22, margin: "0 0 16px" }}>
-            <li style={liStyle}>With service providers who help us operate the Site (e.g., hosting, email, form processing), under confidentiality obligations</li>
+            <li style={liStyle}>With service providers who help us operate the Site and respond to your requests, under confidentiality obligations. These currently include Netlify (website hosting and form processing), Google Workspace (email), Zapier (routing form submissions to our email) and Supabase (secure storage of inquiry records). These providers may only use the information to provide their services to us.</li>
             <li style={liStyle}>If required by law, subpoena, or legal process</li>
             <li style={liStyle}>To protect the rights, property, or safety of MYRI, our clients, or others</li>
             <li style={liStyle}>In connection with a business transfer, such as a merger or acquisition</li>
           </ul>
 
           {/* 6. Cookies */}
-          <H2 id="cookies">6. Cookies &amp; analytics</H2>
+          <H2 id="cookies">6. Cookies &amp; site storage</H2>
           <p style={pStyle}>
-            This Site may use cookies and similar technologies to understand how visitors use the Site and to improve performance. This may include tools such as Google Analytics and Google Tag Manager. These tools may collect information such as pages visited and time on site. You can control cookies through your browser settings; disabling cookies may affect some Site functionality.
+            This Site does not use advertising or analytics cookies, and we do not use tracking tools such as Google Analytics or social media pixels. When you submit a form, your browser temporarily stores the contact details you entered (in session storage, which is cleared when you close the tab) so our RevenueScan tool can pre-fill them for you; this information is not sent anywhere else. The Site loads fonts from Google Fonts, which means Google receives your IP address when a page loads. Our hosting provider, Netlify, keeps standard server logs (such as IP address and pages requested) for security and performance. If we add analytics or other cookies in the future, we will update this section first. You can control cookies and site storage through your browser settings.
           </p>
 
           {/* 7. Security */}
