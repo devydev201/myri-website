@@ -27,6 +27,7 @@ const COLS = [
       { label: "Blog", href: "/blog" },
       { label: "FAQ", href: "/faq" },
       { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms of Use", href: "/terms-of-use" },
     ],
   },
   {
@@ -61,10 +62,10 @@ export default function Footer() {
                 <div style={{ color: "#fff", fontWeight: 700, fontSize: 18, fontFamily: "Georgia, serif" }}>
                   {SITE.name}
                 </div>
-                <div style={{ color: "rgba(255,255,255,.45)", fontSize: 11.5 }}>{SITE.tagline}</div>
+                <div style={{ color: "rgba(255,255,255,.7)", fontSize: 11.5 }}>{SITE.tagline}</div>
               </div>
             </div>
-            <div style={{ color: "rgba(255,255,255,.55)", fontSize: 11.5, lineHeight: 1.7 }}>
+            <div style={{ color: "rgba(255,255,255,.7)", fontSize: 11.5, lineHeight: 1.7 }}>
               America&apos;s dedicated remote chiropractic billing specialists, headquartered in Lake Mary, FL. We
               deliver 100% remote billing services — reducing claim denials, maximizing reimbursements, and managing
               your entire chiropractic revenue cycle for practices across all 50 states. No office visit ever required.
@@ -85,7 +86,7 @@ export default function Footer() {
                 style={{
                   fontSize: 10.5,
                   fontWeight: 700,
-                  color: "rgba(255,255,255,.4)",
+                  color: "rgba(255,255,255,.7)",
                   letterSpacing: ".08em",
                   textTransform: "uppercase",
                   marginBottom: 10,
@@ -113,12 +114,12 @@ export default function Footer() {
             paddingTop: 14,
             textAlign: "center",
             fontSize: 10.5,
-            color: "rgba(255,255,255,.35)",
+            color: "rgba(255,255,255,.7)",
           }}
         >
           © 2026 MYRI Medical Billing LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
         </div>
-        <p style={{ fontSize: 9.5, color: "rgba(255,255,255,.25)", lineHeight: 1.6, marginTop: 14, textAlign: "center" }}>
+        <p style={{ fontSize: 9.5, color: "rgba(255,255,255,.6)", lineHeight: 1.6, marginTop: 14, textAlign: "center" }}>
           MYRI Medical Billing LLC — Remote Chiropractic Billing Services | Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030 | Phone: (321)
           414-1896 | info@myrimedicalbilling.com | Serving chiropractic practices across all 50 states via 100% remote,
           HIPAA-compliant billing. No office visit required. Remote onboarding in 5 business days. Specializing in

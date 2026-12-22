@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { RadialBarChart, RadialBar, PolarAngleAxis, ResponsiveContainer } from "recharts";
@@ -125,16 +126,16 @@ export default function ContactPage() {
               </div>
             ))}
 
-            <div style={{ marginTop: 22, marginBottom: 10, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: ".08em", textTransform: "uppercase" }}>Business Hours (EST)</div>
+            <div style={{ marginTop: 22, marginBottom: 10, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.7)", letterSpacing: ".08em", textTransform: "uppercase" }}>Business Hours (EST)</div>
             {[["Monday – Friday", "8:00 AM – 6:00 PM"], ["Saturday", "By Appointment"], ["Sunday", "Closed"]].map(([day, time]) => (
               <div key={day} style={{ display: "flex", justifyContent: "space-between", padding: "7px 0", borderBottom: "1px solid rgba(255,255,255,.07)", fontSize: 12.5 }}>
                 <span style={{ color: "rgba(255,255,255,.7)" }}>{day}</span>
                 <span style={{ color: COLORS.mint, fontWeight: 500 }}>{time}</span>
               </div>
             ))}
-            <div style={{ marginTop: 6, fontSize: 11, color: "rgba(255,255,255,.4)" }}>* Emergency billing support available 24/7 via email</div>
+            <div style={{ marginTop: 6, fontSize: 11, color: "rgba(255,255,255,.7)" }}>* Emergency billing support available 24/7 via email</div>
 
-            <div style={{ marginTop: 22, marginBottom: 8, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: ".08em", textTransform: "uppercase" }}>HQ & Remote Service Coverage</div>
+            <div style={{ marginTop: 22, marginBottom: 8, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.7)", letterSpacing: ".08em", textTransform: "uppercase" }}>HQ & Remote Service Coverage</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {SERVICE_AREAS.map((a) => (
                 <span key={a} style={{ background: "rgba(42,157,143,.2)", border: "1px solid rgba(42,157,143,.3)", color: COLORS.mint, fontSize: 10.5, padding: "3px 10px", borderRadius: 20 }}>{a}</span>
@@ -142,7 +143,7 @@ export default function ContactPage() {
             </div>
 
             <div style={{ marginTop: 26, paddingTop: 22, borderTop: "1px solid rgba(255,255,255,.1)" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 10, textAlign: "center" }}>Our Promise</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.7)", letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 10, textAlign: "center" }}>Our Promise</div>
               <AnimateOnView height={200}><ResponseTimeGauge /></AnimateOnView>
             </div>
           </motion.div>
@@ -175,18 +176,18 @@ export default function ContactPage() {
                   forms are submitted securely to {SITE.email}.
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }} className="form-row">
-                  <div><label style={labelStyle}>First Name *</label><input name="first_name" required style={inputStyle} placeholder="Mark" /></div>
-                  <div><label style={labelStyle}>Last Name *</label><input name="last_name" required style={inputStyle} placeholder="Smith" /></div>
+                  <div><label style={labelStyle}>First Name *</label><input aria-label="First Name" name="first_name" required style={inputStyle} placeholder="Mark" /></div>
+                  <div><label style={labelStyle}>Last Name *</label><input aria-label="Last Name" name="last_name" required style={inputStyle} placeholder="Smith" /></div>
                 </div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input aria-label="Practice Name" name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }} className="form-row">
-                  <div><label style={labelStyle}>Phone Number *</label><input name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
-                  <div><label style={labelStyle}>Email Address *</label><input name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
+                  <div><label style={labelStyle}>Phone Number *</label><input aria-label="Phone Number" name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
+                  <div><label style={labelStyle}>Email Address *</label><input aria-label="Email Address" name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
                 </div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>City &amp; State</label><input name="city_state" style={inputStyle} placeholder="Lake Mary, FL" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>City &amp; State</label><input aria-label="City &amp; State" name="city_state" style={inputStyle} placeholder="Lake Mary, FL" /></div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Current Billing Software</label>
-                  <select name="billing_software" style={inputStyle} defaultValue="">
+                  <select aria-label="Current Billing Software" name="billing_software" style={inputStyle} defaultValue="">
                     <option value="">Select your EHR / software...</option>
                     <option>ChiroTouch</option><option>Jane App</option><option>ECLIPSE</option>
                     <option>Genesis Chiropractic</option><option>Billing in-house (no software)</option><option>Other</option>
@@ -194,7 +195,7 @@ export default function ContactPage() {
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Monthly Claim Volume</label>
-                  <select name="claim_volume" style={inputStyle} defaultValue="">
+                  <select aria-label="Monthly Claim Volume" name="claim_volume" style={inputStyle} defaultValue="">
                     <option value="">Select range...</option>
                     <option>Under 100 claims/mo</option><option>100–300 claims/mo</option>
                     <option>300–600 claims/mo</option><option>600+ claims/mo</option>
@@ -202,7 +203,7 @@ export default function ContactPage() {
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Primary Service Needed</label>
-                  <select name="service_needed" style={inputStyle} defaultValue="">
+                  <select aria-label="Primary Service Needed" name="service_needed" style={inputStyle} defaultValue="">
                     <option value="">Select primary need...</option>
                     <option>Full-Service Chiropractic Billing</option><option>Denial Management &amp; Appeals</option>
                     <option>Florida PIP / Personal Injury Billing</option><option>Medicare Chiropractic Billing</option>
@@ -212,14 +213,15 @@ export default function ContactPage() {
                 </div>
                 <div style={{ marginBottom: 18 }}>
                   <label style={labelStyle}>Tell Us About Your Practice *</label>
-                  <textarea name="message" required rows={3} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} placeholder="Describe your current billing challenges, what you're hoping to improve, or any questions you have..." />
+                  <textarea aria-label="Tell Us About Your Practice" name="message" required rows={3} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} placeholder="Describe your current billing challenges, what you're hoping to improve, or any questions you have..." />
                 </div>
                 <button type="submit" disabled={submitting} style={{ width: "100%", background: COLORS.teal, color: "#fff", border: "none", padding: 13, borderRadius: 9, fontWeight: 600, fontSize: 14, cursor: submitting ? "default" : "pointer", opacity: submitting ? 0.7 : 1 }}>
                   {submitting ? "Sending..." : "Send Message & Request Free Audit →"}
                 </button>
                 <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", marginTop: 12, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
-                  <Lock size={11} color={COLORS.gray} /> HIPAA-compliant &amp; securely submitted. Info never shared. No obligation, ever.
+                  <Lock size={11} color={COLORS.gray} /> HIPAA-compliant &amp; securely submitted. Info never sold. No obligation, ever.
                 </p>
+                <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", margin: "6px 0 0", lineHeight: 1.5 }}>We use your information only to respond to your request and never sell it. See our <Link href="/privacy-policy" style={{ color: COLORS.teal, textDecoration: "underline" }}>Privacy Policy</Link>.</p>
               </form>
             )}
           </motion.div>

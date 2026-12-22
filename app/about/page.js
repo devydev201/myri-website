@@ -220,7 +220,7 @@ export default function AboutPage() {
                 <c.Icon size={22} color="#7FD8C9" strokeWidth={1.6} />
               </div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "#fff" }}>{c.t}</div>
-              <div style={{ fontSize: 12, color: "rgba(255,255,255,.5)", marginTop: 4, lineHeight: 1.5 }}>{c.d}</div>
+              <div style={{ fontSize: 12, color: "rgba(255,255,255,.7)", marginTop: 4, lineHeight: 1.5 }}>{c.d}</div>
             </motion.div>
           ))}
         </div>

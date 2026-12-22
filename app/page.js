@@ -19,15 +19,15 @@ const HOME_STATS = [
   { value: 24, suffix: "/7", label: "Client Support Available" },
 ];
 
-// Real denial-rate trend data reflecting the site's stated 30% average reduction
+// Denial-rate trend illustrating the site's stated 28% average reduction
 function DenialChart() {
   const data = [
     { month: "Month 1", before: 18, after: 18 },
-    { month: "Month 2", before: 18, after: 16.4 },
-    { month: "Month 3", before: 18, after: 15 },
-    { month: "Month 4", before: 18, after: 14 },
-    { month: "Month 5", before: 18, after: 13.2 },
-    { month: "Month 6", before: 18, after: 12.6 }, // 18 * (1 - 0.30) = 12.6, the stated 30% reduction
+    { month: "Month 2", before: 18, after: 16.5 },
+    { month: "Month 3", before: 18, after: 15.3 },
+    { month: "Month 4", before: 18, after: 14.3 },
+    { month: "Month 5", before: 18, after: 13.5 },
+    { month: "Month 6", before: 18, after: 13 }, // 18 * (1 - 0.28) ≈ 13, the stated 28% reduction
   ];
   return (
     <div style={{ width: "100%", height: 240 }}>
@@ -106,10 +106,10 @@ function PricingChart() {
 
 const SERVICES = [
   { Icon: ClipboardList, title: "Chiropractic Billing & Coding", desc: "Expert coding across CPT 98940–98942. Every claim pre-audited for a 97%+ first-pass approval rate." },
-  { Icon: RefreshCw, title: "Denial Management & Appeals", desc: "Appeals submitted within 72 hours. 30% average denial reduction." },
+  { Icon: RefreshCw, title: "Denial Management & Appeals", desc: "Appeals submitted within 72 hours. 28% average denial reduction." },
   { Icon: Briefcase, title: "Revenue Cycle Management", desc: "End-to-end RCM from patient registration through final payment collection." },
   { Icon: Car, title: "Personal Injury & PIP Billing", desc: "MedPay, PIP, and attorney lien coordination across all state laws." },
-  { Icon: Building2, title: "Medicare Chiropractic Billing", desc: "ABN requirements, maintenance care documentation, and audit-proof compliance." },
+  { Icon: Building2, title: "Medicare Chiropractic Billing", desc: "ABN requirements, maintenance care documentation, and audit-ready compliance." },
   { Icon: FileSignature, title: "Provider Credentialing", desc: "Payer enrollment and re-credentialing handled start to finish." },
 ];
 
@@ -302,19 +302,19 @@ export default function HomePage() {
                 <div style={{ fontSize: 11.5, color: COLORS.gray, marginBottom: 16 }}>No cost · No obligation · Response in 24 hours</div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Practice Name</label>
-                  <input name="practice_name" style={inputStyle} placeholder="Your Chiropractic Office" />
+                  <input aria-label="Practice Name" name="practice_name" style={inputStyle} placeholder="Your Chiropractic Office" />
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Phone Number</label>
-                  <input name="phone" type="tel" style={inputStyle} placeholder="(321) 414-1896" />
+                  <input aria-label="Phone Number" name="phone" type="tel" style={inputStyle} placeholder="(321) 414-1896" />
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Email Address</label>
-                  <input name="email" type="email" style={inputStyle} placeholder="doctor@yourpractice.com" />
+                  <input aria-label="Email Address" name="email" type="email" style={inputStyle} placeholder="doctor@yourpractice.com" />
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Current Billing Software</label>
-                  <select name="billing_software" style={inputStyle} defaultValue="">
+                  <select aria-label="Current Billing Software" name="billing_software" style={inputStyle} defaultValue="">
                     <option value="">Select EHR / Software...</option>
                     <option>ChiroTouch</option><option>Jane App</option><option>ECLIPSE</option>
                     <option>Genesis Chiropractic</option><option>Billing in-house</option><option>Other</option>
@@ -322,7 +322,7 @@ export default function HomePage() {
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={labelStyle}>Monthly Claim Volume</label>
-                  <select name="claim_volume" style={inputStyle} defaultValue="">
+                  <select aria-label="Monthly Claim Volume" name="claim_volume" style={inputStyle} defaultValue="">
                     <option value="">Select range...</option>
                     <option>Under 100 claims/mo</option><option>100–300 claims/mo</option>
                     <option>300–600 claims/mo</option><option>600+ claims/mo</option>
@@ -332,8 +332,9 @@ export default function HomePage() {
                   {heroSubmitting ? "Sending..." : "Request My Free Audit →"}
                 </button>
                 <div style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", marginTop: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
-                  <Lock size={11} color={COLORS.gray} /> HIPAA-compliant · Info never shared
+                  <Lock size={11} color={COLORS.gray} /> HIPAA-compliant · Info never sold
                 </div>
+                <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", margin: "6px 0 0", lineHeight: 1.5 }}>We use your information only to respond to your request and never sell it. See our <Link href="/privacy-policy" style={{ color: COLORS.teal, textDecoration: "underline" }}>Privacy Policy</Link>.</p>
               </form>
             )}
           </motion.div>
@@ -423,7 +424,7 @@ export default function HomePage() {
                   <c.Icon size={22} color={COLORS.mint} strokeWidth={1.6} />
                 </div>
                 <div style={{ fontWeight: 700, fontSize: 14, color: "#fff", marginBottom: 6 }}>{c.t}</div>
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,.55)", lineHeight: 1.6 }}>{c.d}</div>
+                <div style={{ fontSize: 12, color: "rgba(255,255,255,.7)", lineHeight: 1.6 }}>{c.d}</div>
               </motion.div>
             ))}
           </div>
@@ -468,7 +469,7 @@ export default function HomePage() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
             style={{ background: "#fff", border: `1px solid ${COLORS.grayLight}`, borderRadius: 16, padding: 24 }}>
             <div style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.navy, marginBottom: 2 }}>Denial Rate, Before vs. With MYRI</div>
-            <div style={{ fontSize: 11.5, color: COLORS.gray, marginBottom: 8 }}>Average 30% reduction in claim denials</div>
+            <div style={{ fontSize: 11.5, color: COLORS.gray, marginBottom: 8 }}>Average 28% reduction in claim denials</div>
             <AnimateOnView height={240}><DenialChart /></AnimateOnView>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}>
@@ -580,7 +581,7 @@ export default function HomePage() {
           </motion.div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }} className="expertise-grid">
             {[
-              { tag: "Medicare", name: "Medicare Chiropractic Billing — All 50 States", desc: "Spinal manipulation-only coverage (CPT 98940–98942), ABN requirements, and maintenance care documentation rules — keeping your chiropractic practice compliant and audit-proof." },
+              { tag: "Medicare", name: "Medicare Chiropractic Billing — All 50 States", desc: "Spinal manipulation-only coverage (CPT 98940–98942), ABN requirements, and maintenance care documentation rules — keeping your chiropractic practice compliant and audit-ready." },
               { tag: "Auto Accidents", name: "Personal Injury & PIP Billing — All States", desc: "MedPay, PIP, at-fault liability, and attorney lien coordination across all state laws — from Florida's no-fault PIP rules to state-specific PI billing requirements nationwide." },
               { tag: "Cash Flow", name: "Chiropractic Denial Prevention & Recovery", desc: "We proactively target the most common chiropractic denial reasons — medical necessity, visit limits, incorrect modifiers — before they happen, and aggressively appeal every wrongful denial." },
               { tag: "Multi-Provider", name: "Multi-Provider Chiropractic Practice Billing", desc: "Scalable billing for growing chiropractic practices anywhere in the USA with multiple DCs, massage therapists, decompression, laser therapy, and shockwave services — all managed remotely." },
@@ -651,15 +652,15 @@ export default function HomePage() {
                 <h3 style={{ fontFamily: "Georgia, serif", fontSize: 18, color: COLORS.navy, marginBottom: 6 }}>Request Your Free Billing Audit</h3>
                 <p style={{ fontSize: 12.5, color: COLORS.gray, marginBottom: 18 }}>Fill out the form and we&apos;ll contact you within 24 hours.</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }} className="form-row">
-                  <div><label style={labelStyle}>First Name *</label><input name="first_name" required style={inputStyle} placeholder="Mark" /></div>
-                  <div><label style={labelStyle}>Last Name *</label><input name="last_name" required style={inputStyle} placeholder="Smith" /></div>
+                  <div><label style={labelStyle}>First Name *</label><input aria-label="First Name" name="first_name" required style={inputStyle} placeholder="Mark" /></div>
+                  <div><label style={labelStyle}>Last Name *</label><input aria-label="Last Name" name="last_name" required style={inputStyle} placeholder="Smith" /></div>
                 </div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Phone Number *</label><input name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
-                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Email Address *</label><input name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Practice Name *</label><input aria-label="Practice Name" name="practice_name" required style={inputStyle} placeholder="Your Chiropractic Office" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Phone Number *</label><input aria-label="Phone Number" name="phone" type="tel" required style={inputStyle} placeholder="(321) 414-1896" /></div>
+                <div style={{ marginBottom: 12 }}><label style={labelStyle}>Email Address *</label><input aria-label="Email Address" name="email" type="email" required style={inputStyle} placeholder="doctor@yourpractice.com" /></div>
                 <div style={{ marginBottom: 18 }}>
                   <label style={labelStyle}>Current Billing Software</label>
-                  <select name="billing_software" style={inputStyle} defaultValue="">
+                  <select aria-label="Current Billing Software" name="billing_software" style={inputStyle} defaultValue="">
                     <option value="">Select your EHR / software...</option>
                     <option>ChiroTouch</option><option>Jane App</option><option>ECLIPSE</option>
                     <option>Genesis Chiropractic</option><option>Billing in-house (no software)</option><option>Other</option>
@@ -668,7 +669,8 @@ export default function HomePage() {
                 <button type="submit" disabled={auditSubmitting} style={{ width: "100%", background: COLORS.teal, color: "#fff", border: "none", padding: 13, borderRadius: 9, fontWeight: 600, fontSize: 14, cursor: auditSubmitting ? "default" : "pointer", opacity: auditSubmitting ? 0.7 : 1 }}>
                   {auditSubmitting ? "Sending..." : "Request My Free Audit — No Cost →"}
                 </button>
-                <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", marginTop: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}><Lock size={11} color={COLORS.gray} /> HIPAA-compliant · Your info is never shared · No obligation, ever</p>
+                <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", marginTop: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}><Lock size={11} color={COLORS.gray} /> HIPAA-compliant · Your info is never sold · No obligation, ever</p>
+                <p style={{ fontSize: 10.5, color: COLORS.gray, textAlign: "center", margin: "6px 0 0", lineHeight: 1.5 }}>We use your information only to respond to your request and never sell it. See our <Link href="/privacy-policy" style={{ color: COLORS.teal, textDecoration: "underline" }}>Privacy Policy</Link>.</p>
               </form>
             )}
           </div>
