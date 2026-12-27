@@ -49,6 +49,7 @@ header a{flex:none;line-height:0}
 @media (max-width:560px){header{flex-direction:column;align-items:flex-start}.payer-head{flex-wrap:wrap}}
 </style></head><body><main>
 <header><a href="/" aria-label="MYRI Medical Billing home"><img src="/revenuescan/myri-logo.png" alt="MYRI, My Revenue Instant" width="88" height="69"></a><div><h1>Free Chiropractic Billing Audit</h1><p>RevenueScan by MYRI Medical Billing: your collection rate, denial rate and aged A/R against industry benchmarks</p></div></header>
+<p><a href="#cost-comparison" style="color:#17635a">Only comparing billing costs? Jump to the optional estimate ↓</a></p>
 
 <section>
 <span class="eyebrow">Step 1 · Your practice</span><h2>See where your practice may be losing revenue</h2>
@@ -113,6 +114,25 @@ header a{flex:none;line-height:0}
 </form>
 </section>
 
+<section id="cost-comparison" aria-labelledby="costTitle">
+<span class="eyebrow">Optional · Billing costs</span>
+<h2 id="costTitle">Compare monthly billing costs</h2>
+<p>Use one typical month. Compare only costs that would stop if you outsourced. Leave retained staff and software expenses out of both sides.</p>
+<form id="costForm" autocomplete="off">
+<fieldset id="costFields" disabled style="min-width:0;border:none;padding:0;margin:0">
+<div class="grid">
+<label>Monthly collections ($)<input name="collections" type="number" step="0.01" min="0.01" max="999999999" required placeholder="50000"></label>
+<label>Current monthly billing costs ($)<input name="cost" type="number" step="0.01" min="0" max="999999999" required placeholder="3000"></label>
+<label>Quoted setup fee ($), if known<input name="setup" type="number" step="0.01" min="0.01" max="999999999" placeholder="Leave blank if unknown"></label>
+</div>
+<p><strong>Setup fees vary by practice size and billing requirements.</strong> If you leave the fee blank, only recurring costs are compared.</p>
+<div class="actions"><button type="submit">Compare costs</button><button type="reset" class="secondary">Reset comparison</button></div>
+</fieldset><output id="costResult" aria-live="polite" style="display:block;white-space:pre-line;line-height:1.7;color:#0d3349;margin-top:14px;font-weight:600"></output>
+</form>
+<p class="fine">Estimate for a percentage plan at 4–6% of collections. This assumes steady monthly collections and comparable services. It is not a quote. These inputs stay in your browser and are excluded from the audit and PDF.</p>
+<a href="/pricing?from=revenuescan-costs" style="color:#17635a;font-weight:700">Request a custom quote →</a>
+</section>
+<script src="/revenuescan/costs.js" defer></script>
 <section class="guide" aria-labelledby="guideTitle">
 <h2 id="guideTitle">What this free chiropractic billing audit checks</h2>
 <p>RevenueScan works like a chiropractic billing audit and collection rate calculator in one. Enter your billing totals for each insurance payer and it measures the numbers that show whether your practice is being paid what it has earned:</p>

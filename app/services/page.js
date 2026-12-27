@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { CheckCircle2 } from "lucide-react";
 import Nav from "../../components/Nav";
+import { GuideDirectory } from "../../components/BillingGuide";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import RevenueScanCallout from "../../components/RevenueScanCallout";
@@ -310,6 +311,7 @@ export default function ServicesPage() {
 
 
 
+      <div id="billing-guides"><GuideDirectory /></div>
       <Footer />
     </div>
   );
