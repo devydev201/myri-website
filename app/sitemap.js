@@ -1,3 +1,4 @@
+import { guides } from '../lib/billingGuides'
 import { BLOG_POSTS } from '../lib/blogPosts'
 
 const baseUrl = 'https://myrimedicalbilling.com'
@@ -85,6 +86,7 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    ...guides.map(({slug}) => ({ url: baseUrl + "/" + slug })),
     ...blogPostUrls,
     {
       url: `${baseUrl}/medicare-cheat-sheet`,

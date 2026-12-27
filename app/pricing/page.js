@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { billingSource } from "../../lib/billingSource";
 import Link from "next/link";
 import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { CheckCircle2, Phone, Mail, DollarSign, TrendingUp, Clock, Lock } from "lucide-react";
@@ -101,16 +102,23 @@ export default function PricingPage() {
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [quoteSubmitting, setQuoteSubmitting] = useState(false);
 
+  const [sendError, setSendError] = useState(false);
+
   async function handleQuoteSubmit(e) {
     e.preventDefault();
+    setSendError(false);
     setQuoteSubmitting(true);
     const data = new URLSearchParams(new FormData(e.target));
+    data.set("billing_source", billingSource(window.location.search, "pricing"));
     try {
-      await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() });
-    } catch (err) {
-      // Proceed to confirmation regardless — Netlify Forms may still capture the submission.
+      const response = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() });
+      if (!response.ok) throw new Error("Request failed");
+    } catch {
+      setSendError(true);
+      return;
+    } finally {
+      setQuoteSubmitting(false);
     }
-    setQuoteSubmitting(false);
     setQuoteSubmitted(true);
   }
   return (
@@ -127,6 +135,7 @@ export default function PricingPage() {
       />
 
       {/* PRICING CARDS */}
+      <p style={{textAlign:"center",padding:"26px 20px 0",margin:0,color:COLORS.tealDark}}><a href="/revenuescan/#cost-comparison">Compare your current billing costs with MYRI’s 4–6% plan →</a></p>
       <section style={{ padding: "64px 24px 0" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} style={{ textAlign: "center", maxWidth: 600, margin: "0 auto 36px" }}>
@@ -365,6 +374,7 @@ export default function PricingPage() {
                   <label style={labelStyle}>Additional Notes</label>
                   <textarea aria-label="Additional Notes" name="additional_notes" rows={3} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} placeholder="Anything else we should know about your practice or billing needs?" />
                 </div>
+                {sendError && <p role="alert" style={{background:"#fff",color:"#962e24",padding:12}}>We couldn’t confirm delivery. Please try again or call (321) 414-1896.</p>}
                 <button type="submit" disabled={quoteSubmitting} style={{ width: "100%", background: COLORS.teal, color: "#fff", border: "none", padding: 13, borderRadius: 9, fontWeight: 600, fontSize: 14, cursor: quoteSubmitting ? "default" : "pointer", opacity: quoteSubmitting ? 0.7 : 1 }}>
                   {quoteSubmitting ? "Sending..." : "Request My Custom Quote →"}
                 </button>

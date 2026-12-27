@@ -7,12 +7,12 @@ const COLS = [
     h: "Services",
     items: [
       { label: "Chiropractic Billing & Coding", href: "/services" },
-      { label: "Denial Management", href: "/services" },
-      { label: "Personal Injury Billing", href: "/services" },
+      { label: "Denial Management", href: "/chiropractic-denial-management" },
+      { label: "Florida PIP Billing", href: "/florida-pip-billing" },
       { label: "Revenue Cycle Management", href: "/rcm" },
       { label: "Insurance Verification", href: "/services" },
       { label: "Claim Submission & Follow-Up", href: "/claims" },
-      { label: "Provider Credentialing", href: "/services" },
+      { label: "Provider Credentialing", href: "/chiropractic-credentialing" },
     ],
   },
   {
