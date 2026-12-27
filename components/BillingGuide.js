@@ -20,8 +20,31 @@ export function GuideDirectory() {
 
 export default function BillingGuide({slug}) {
   const g = guides.find(item => item.slug === slug);
+  const root = "https://myrimedicalbilling.com";
+  const url = root + "/" + slug;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage", "@id": url + "#page", url,
+        name: g.title, description: g.intro, inLanguage: "en-US",
+        publisher: { "@id": root + "/#organization" },
+        breadcrumb: { "@id": url + "#trail" },
+        relatedLink: root + "/blog/" + g.article,
+      },
+      {
+        "@type": "BreadcrumbList", "@id": url + "#trail",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: root + "/" },
+          { "@type": "ListItem", position: 2, name: "Services", item: root + "/services" },
+          { "@type": "ListItem", position: 3, name: g.title, item: url },
+        ],
+      },
+    ],
+  };
   return <><Nav/><main>
-    <PageHero eyebrow={g.topic} title={g.title} desc={g.intro} img="/images/services-hero.jpg" pos="right 20%" breadcrumb={<><Link href="/services">Services</Link> › {g.topic}</>}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema).replace(/</g, "\\u003c")}} />
+    <PageHero eyebrow={g.topic} title={g.title} desc={g.intro} img="/images/services-hero.jpg" pos="right 20%" breadcrumb={<><Link href="/">Home</Link> › <Link href="/services">Services</Link> › {g.topic}</>}/>
     <article className={styles.content}>
       <h2>{g.heading}</h2>
       <div className={styles.steps}>{g.steps.map(([name,body],i)=><section key={name}>

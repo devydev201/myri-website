@@ -47,12 +47,14 @@ export default function BlogPostPage({ params }) {
       url: AUTHOR.url,
       worksFor: {
         "@type": "Organization",
+        "@id": "https://myrimedicalbilling.com/#organization",
         name: "MYRI Medical Billing",
         url: "https://myrimedicalbilling.com",
       },
     },
     publisher: {
       "@type": "Organization",
+        "@id": "https://myrimedicalbilling.com/#organization",
       name: "MYRI Medical Billing",
       logo: {
         "@type": "ImageObject",

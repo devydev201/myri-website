@@ -28,7 +28,8 @@ export const viewport = {
 
 const businessSchema = {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
+  "@type": "Organization",
+  "@id": "https://myrimedicalbilling.com/#organization",
   name: "MYRI Medical Billing",
   alternateName: "MYRI Medical Billing LLC",
   url: "https://myrimedicalbilling.com",
@@ -64,8 +65,6 @@ const businessSchema = {
     jobTitle: "Founder",
     url: "https://myrimedicalbilling.com/about",
   },
-  priceRange: "$$",
-  medicalSpecialty: "Chiropractic",
   knowsAbout: [
     "Chiropractic medical billing",
     "CPT codes 98940-98942",
@@ -84,6 +83,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap"
           rel="stylesheet"

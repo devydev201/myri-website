@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { COLORS, SITE } from "../lib/tokens";
@@ -51,7 +52,7 @@ export default function Footer() {
         >
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-              <img
+              <Image loading="lazy"
                 src="/images/logo.png"
                 alt="MYRI Medical Billing Logo"
                 width={51}
