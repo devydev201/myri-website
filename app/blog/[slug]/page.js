@@ -42,6 +42,7 @@ export default function BlogPostPage({ params }) {
     dateModified: post.updated || post.date,
     author: {
       "@type": "Person",
+      "@id": "https://myrimedicalbilling.com/about#founder",
       name: AUTHOR.name,
       jobTitle: "Founder",
       url: AUTHOR.url,
