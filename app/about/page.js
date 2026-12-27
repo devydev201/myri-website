@@ -35,7 +35,7 @@ const CERTS = [
 ];
 
 const TIMELINE = [
-  { year: "Founded", t: "MYRI Medical Billing LLC Established in Lake Mary, FL (HQ)", d: "Founded with an exclusive focus on chiropractic billing — the first step toward fixing what generic billing companies were getting wrong for chiropractic practices.", milestone: 1 },
+  { year: "Founded", t: "MY Revenue Instant Medical Billing, LLC Established in Lake Mary, FL (HQ)", d: "Founded with an exclusive focus on chiropractic billing — the first step toward fixing what generic billing companies were getting wrong for chiropractic practices.", milestone: 1 },
   { year: "Year 1", t: "First Florida Chiropractic Clients Onboarded", d: "Began serving Lake Mary, Sanford, and Orlando-area chiropractic practices. First billing audit reveals an average of 22% uncollected revenue per practice.", milestone: 2 },
   { year: "Growth", t: "Expanded Personal Injury & PIP Billing — All States Division", d: "Launched our dedicated Florida PIP and personal injury chiropractic billing service — meeting a critical need for DC offices handling auto accident patients.", milestone: 3 },
   { year: "Today", t: "Serving Chiropractic Practices Statewide", d: "Now serving chiropractic offices nationwide — with a 97% first-pass claim approval rate and an average 28% reduction in denial rates for our clients.", milestone: 4 },
@@ -108,15 +108,10 @@ export default function AboutPage() {
               our team understands the complete revenue cycle — from clinical documentation to reimbursement.
             </p>
             <p style={{ fontSize: 14.5, color: COLORS.gray, lineHeight: 1.82, marginBottom: 14 }}>
-              MYRI Medical Billing was founded by billing professionals who spent years watching chiropractic
-              practices lose thousands of dollars monthly to preventable billing errors, denied claims, and
-              inadequate revenue cycle management. Generic billing companies simply didn&apos;t understand the
-              nuances of chiropractic — the CPT code rules, the Medicare limitations, the personal injury complexity
-              specific to Florida.
+              <span id="founder">Myriangeliz Fraguada founded MYRI Medical Billing after directing the billing department of a chiropractic office in Heathrow, Florida. She has seven years of experience exclusively in chiropractic billing and holds an associate degree in general education.</span>
             </p>
             <p style={{ fontSize: 14.5, color: COLORS.gray, lineHeight: 1.82, marginBottom: 20 }}>
-              So we built something better — a chiropractic billing company focused exclusively on DC practices. One
-              that speaks your language, knows your software (ChiroTouch, Jane, ECLIPSE, Genesis), understands
+              Her team speaks your language, knows your software (ChiroTouch, Jane, ECLIPSE, Genesis), understands
               Florida&apos;s PIP and no-fault insurance laws, and treats every claim like it&apos;s our own money on
               the line. Today, MYRI serves chiropractic practices across Lake Mary, Orlando, Sanford, Heathrow, and
               all nationwide.

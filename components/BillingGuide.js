@@ -50,6 +50,10 @@ export default function BillingGuide({slug}) {
       <div className={styles.steps}>{g.steps.map(([name,body],i)=><section key={name}>
         <span>0{i+1}</span><h3>{name}</h3><p>{body}</p>
       </section>)}</div>
+      {g.extra?.map(([title, text]) => (
+        <section key={title} style={{marginBottom: 30}}><h2>{title}</h2><p>{text}</p></section>
+      ))}
+      {slug === "outsource-chiropractic-billing" && <p><Link href="/small-practice-chiropractic-billing">Compare billing costs for a solo or small practice →</Link></p>}
       <h2>{g.question}</h2><p>{g.answer}</p>
       <Link href={"/blog/"+g.article}>Read the related practice guide →</Link>
       {slug==="new-chiropractic-practice-billing" && <section className={styles.check}>

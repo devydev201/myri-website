@@ -31,7 +31,8 @@ const businessSchema = {
   "@type": "Organization",
   "@id": "https://myrimedicalbilling.com/#organization",
   name: "MYRI Medical Billing",
-  alternateName: "MYRI Medical Billing LLC",
+  legalName: "MY Revenue Instant Medical Billing, LLC",
+  alternateName: "MYRI",
   url: "https://myrimedicalbilling.com",
   logo: "https://myrimedicalbilling.com/images/logo.png",
   image: "https://myrimedicalbilling.com/images/logo.png",
@@ -61,6 +62,7 @@ const businessSchema = {
   },
   founder: {
     "@type": "Person",
+    "@id": "https://myrimedicalbilling.com/about#founder",
     name: "Myriangeliz Fraguada",
     jobTitle: "Founder",
     url: "https://myrimedicalbilling.com/about",
