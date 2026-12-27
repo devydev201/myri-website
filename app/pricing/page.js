@@ -121,7 +121,7 @@ export default function PricingPage() {
         eyebrow="Transparent & Flexible"
         title="Chiropractic Billing Pricing"
         accent="Tailored to Your Practice"
-        desc="Every chiropractic practice is unique. MYRI Medical Billing offers customized pricing structures designed to fit your practice's size, claim volume, and budget — with complete transparency and no hidden fees."
+        desc="Choose a percentage of collections, a per-claim fee, or a bundled monthly plan. Setup fees vary by practice size and billing requirements."
         img="/images/pricing-hero.jpg"
         pos="center center"
       />
@@ -296,7 +296,7 @@ export default function PricingPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
               {[
                 "Free 30-day billing audit included with every new client",
-                "No setup fees or long-term contract required",
+                "Setup fees vary by practice size and billing requirements.",
                 "Month-to-month agreements — cancel anytime",
                 "Response within 24 business hours",
               ].map((t) => (
