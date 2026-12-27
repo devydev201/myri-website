@@ -2,6 +2,14 @@
 const nextConfig = {
   // RevenueScan (public/revenuescan/) and the staff dashboard (public/staff/) are static builds
   // from the private devydev201/revenuescan repo.
+  async redirects() {
+    return [
+      { source: "/our-services", destination: "/services", permanent: true },
+      { source: "/claim-submission-and-follow-up", destination: "/claims", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/revenuescan", destination: "/revenuescan/index.html" },

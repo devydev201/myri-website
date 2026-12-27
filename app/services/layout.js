@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Chiropractic Billing Services: Coding, PIP & Medicare | MYRI",
+  title: "Outsourced Chiropractic Billing Services | MYRI",
   description:
     "Full-service chiropractic billing: CPT coding, insurance verification, denial management, PIP and personal injury, Medicare compliance, credentialing.",
   alternates: {

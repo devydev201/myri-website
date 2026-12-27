@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Chiropractic Billing Pricing: Percentage or Per-Claim | MYRI",
+  title: "Chiropractic Billing Costs | 4–6% or Per Claim | MYRI",
   description:
     "Chiropractic billing pricing: 4–6% of collections, a flat fee per claim, or a custom bundled plan. No long-term contracts. Remote, all 50 states.",
   alternates: {

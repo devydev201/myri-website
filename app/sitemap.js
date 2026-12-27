@@ -26,7 +26,7 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/revenuescan`,
+      url: `${baseUrl}/revenuescan/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
