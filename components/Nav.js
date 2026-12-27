@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -83,7 +84,7 @@ export default function Nav() {
         }}
       >
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", marginRight: 10, flexShrink: 0 }}>
-          <img
+          <Image priority
             ref={logoRef}
             src="/images/logo.png"
             alt="MYRI Medical Billing Logo"
