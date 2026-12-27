@@ -2,13 +2,13 @@ import "./globals.css";
 import LeadPrefill from "../components/LeadPrefill";
 
 export const metadata = {
-  title: "Remote Chiropractic Billing Services | MYRI Medical Billing",
+  title: "Chiropractic Billing Company | Remote Services | MYRI",
   description:
     "Chiropractic-only billing company in Lake Mary, FL, serving practices remotely. Claims, denials, Medicare compliance, and A/R, inside the EHR you already use.",
   metadataBase: new URL("https://myrimedicalbilling.com"),
   openGraph: {
     images: [{ url: "https://myrimedicalbilling.com/og-image.png", width: 1200, height: 630, alt: "MYRI Medical Billing: chiropractic billing, done right" }],
-    title: "Remote Chiropractic Billing Services | MYRI Medical Billing",
+    title: "Chiropractic Billing Company | Remote Services | MYRI",
     description:
       "Chiropractic-only billing company in Lake Mary, FL, serving practices remotely. Claims, denials, Medicare compliance, and A/R, inside the EHR you already use.",
     url: "https://myrimedicalbilling.com",

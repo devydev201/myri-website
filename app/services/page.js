@@ -294,6 +294,11 @@ export default function ServicesPage() {
                 insurance verification, payment posting, denial appeals, patient billing, analytics, credentialing,
                 compliance, and round-the-clock support.
               </p>
+              <p style={{ fontSize: 14, lineHeight: 1.7 }}>
+                <Link style={{ color: COLORS.mint }} href="/pricing">Compare billing plans</Link>
+                {" · "}
+                <Link style={{ color: COLORS.mint }} href="/blog/free-chiropractic-billing-check-revenuescan">See how the free billing check works</Link>
+              </p>
             </div>
             <div style={{ background: "#fff", borderRadius: 14, padding: "16px 12px" }}>
               <AnimateOnView height={320}><ServiceMixChart /></AnimateOnView>
