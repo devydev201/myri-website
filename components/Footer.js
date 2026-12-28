@@ -48,6 +48,7 @@ export default function Footer() {
     <footer style={{ background: COLORS.navy, padding: "44px 24px 24px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div
+          className="footer-grid"
           style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 28, marginBottom: 28 }}
         >
           <div>
@@ -132,6 +133,7 @@ export default function Footer() {
         </p>
         </div>
       </div>
+      <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr !important; } .footer-grid > :first-child { grid-column: 1 / -1; } }` }} />
     </footer>
   );
 }
