@@ -31,7 +31,7 @@ const CERTS = [
   { Icon: ClipboardList, t: "Certified Coders", d: "CPC-certified chiropractic billing and coding professionals" },
   { Icon: Building2, t: "Florida LLC", d: "Registered Florida LLC — licensed to serve all FL chiropractic practices" },
   { Icon: Shield, t: "Errors & Omissions", d: "Professional liability insurance protecting your practice" },
-  { Icon: Stethoscope, t: "Medicare Enrolled", d: "Authorized Medicare billing provider for chiropractic practices" },
+  { Icon: Stethoscope, t: "Medicare Billing", d: "Experienced in Medicare chiropractic billing, including AT modifiers and ABNs" },
 ];
 
 const TIMELINE = [
