@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { Target, ShieldCheck, MessageCircle, TrendingUp, Users, Zap, CheckCircle2, Lock, ClipboardList, Building2, Shield, Stethoscope } from "lucide-react";
+import { Target, ShieldCheck, MessageCircle, TrendingUp, Users, Zap, CheckCircle2, Lock, ClipboardList, Building2, Stethoscope } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
@@ -30,7 +30,6 @@ const CERTS = [
   { Icon: Lock, t: "HIPAA Compliant", d: "Full HIPAA compliance in all billing operations and data handling" },
   { Icon: ClipboardList, t: "Certified Coders", d: "CPC-certified chiropractic billing and coding professionals" },
   { Icon: Building2, t: "Florida LLC", d: "Registered Florida LLC — licensed to serve all FL chiropractic practices" },
-  { Icon: Shield, t: "Errors & Omissions", d: "Professional liability insurance protecting your practice" },
   { Icon: Stethoscope, t: "Medicare Billing", d: "Experienced in Medicare chiropractic billing, including AT modifiers and ABNs" },
 ];
 
@@ -206,7 +205,7 @@ export default function AboutPage() {
 
       {/* CERTIFICATIONS */}
       <div style={{ background: COLORS.navy, padding: "44px 24px" }}>
-        <div style={{ maxWidth: 1140, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 16 }} className="cert-grid">
+        <div style={{ maxWidth: 1140, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }} className="cert-grid">
           {CERTS.map((c, i) => (
             <motion.div key={c.t} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ delay: i * 0.06, duration: 0.5 }} whileHover={{ background: "rgba(42,157,143,.12)" }}
@@ -219,7 +218,7 @@ export default function AboutPage() {
             </motion.div>
           ))}
         </div>
-        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .cert-grid { grid-template-columns: 1fr 1fr 1fr !important; } } @media (max-width: 560px) { .cert-grid { grid-template-columns: 1fr 1fr !important; } }` }} />
+        <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 900px) { .cert-grid { grid-template-columns: 1fr 1fr !important; } }` }} />
       </div>
 
       {/* JOURNEY TIMELINE + CHART */}
