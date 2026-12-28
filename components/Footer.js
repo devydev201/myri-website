@@ -48,6 +48,7 @@ export default function Footer() {
     <footer style={{ background: COLORS.navy, padding: "44px 24px 24px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div
+          className="footer-grid"
           style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 28, marginBottom: 28 }}
         >
           <div>
@@ -66,7 +67,8 @@ export default function Footer() {
                 <div style={{ color: "rgba(255,255,255,.7)", fontSize: 11.5 }}>{SITE.tagline}</div>
               </div>
             </div>
-            <div style={{ color: "rgba(255,255,255,.7)", fontSize: 11.5, lineHeight: 1.7 }}>
+            {/* data-nosnippet: keeps Google from using this repeated text as a page's search description */}
+            <div data-nosnippet="" style={{ color: "rgba(255,255,255,.7)", fontSize: 11.5, lineHeight: 1.7 }}>
               America&apos;s dedicated remote chiropractic billing specialists, headquartered in Lake Mary, FL. We
               deliver 100% remote billing services — reducing claim denials, maximizing reimbursements, and managing
               your entire chiropractic revenue cycle for practices across all 50 states. No office visit ever required.
@@ -120,6 +122,7 @@ export default function Footer() {
         >
           © 2026 MY Revenue Instant Medical Billing, LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
         </div>
+        <div data-nosnippet="">
         <p style={{ fontSize: 9.5, color: "rgba(255,255,255,.6)", lineHeight: 1.6, marginTop: 14, textAlign: "center" }}>
           MY Revenue Instant Medical Billing, LLC — Remote Chiropractic Billing Services | Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030 | Phone: (321)
           414-1896 | info@myrimedicalbilling.com | Serving chiropractic practices across all 50 states via 100% remote,
@@ -128,7 +131,9 @@ export default function Footer() {
           management, RCM, and provider credentialing. Compatible with ChiroTouch, Jane App, ECLIPSE, and Genesis
           Chiropractic.
         </p>
+        </div>
       </div>
+      <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr !important; } .footer-grid > :first-child { grid-column: 1 / -1; } }` }} />
     </footer>
   );
 }
