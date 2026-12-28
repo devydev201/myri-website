@@ -8,6 +8,7 @@ const nextConfig = {
       { source: "/claim-submission-and-follow-up", destination: "/claims", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/blog/florida-pip-billing-chiropractors", destination: "/blog/florida-pip-billing-for-chiropractors", permanent: true },
     ];
   },
   async rewrites() {
