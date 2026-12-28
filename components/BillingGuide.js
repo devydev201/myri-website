@@ -3,12 +3,21 @@ import Nav from "./Nav";
 import Footer from "./Footer";
 import PageHero from "./PageHero";
 import { guides } from "../lib/billingGuides";
+import { getPostBySlug } from "../lib/blogPosts";
 import styles from "./BillingGuide.module.css";
 
 export function guideMetadata(slug) {
-  const {title, intro} = guides.find(g => g.slug === slug);
+  const {title, metaTitle, metaDescription} = guides.find(g => g.slug === slug);
   const url = "https://myrimedicalbilling.com/" + slug;
-  return {title: title + " | MYRI", description: intro, alternates:{canonical:url},openGraph:{title, description:intro, url}};
+  return {
+    title: metaTitle,
+    description: metaDescription,
+    alternates: { canonical: url },
+    openGraph: {
+      title, description: metaDescription, url, siteName: "MYRI Medical Billing", type: "website",
+      images: [{ url: "https://myrimedicalbilling.com/og-image.png", width: 1200, height: 630, alt: "MYRI Medical Billing: chiropractic billing, done right" }],
+    },
+  };
 }
 
 export function GuideDirectory() {
@@ -27,7 +36,7 @@ export default function BillingGuide({slug}) {
     "@graph": [
       {
         "@type": "WebPage", "@id": url + "#page", url,
-        name: g.title, description: g.intro, inLanguage: "en-US",
+        name: g.title, description: g.metaDescription, inLanguage: "en-US",
         publisher: { "@id": root + "/#organization" },
         breadcrumb: { "@id": url + "#trail" },
         relatedLink: root + "/blog/" + g.article,
@@ -50,12 +59,12 @@ export default function BillingGuide({slug}) {
       <div className={styles.steps}>{g.steps.map(([name,body],i)=><section key={name}>
         <span>0{i+1}</span><h3>{name}</h3><p>{body}</p>
       </section>)}</div>
-      {g.extra?.map(([title, text]) => (
-        <section key={title} style={{marginBottom: 30}}><h2>{title}</h2><p>{text}</p></section>
+      {g.extra?.map(([title, text, link]) => (
+        <section key={title} style={{marginBottom: 30}}><h2>{title}</h2><p>{text}</p>{link && <Link href={link.href}>{link.label} →</Link>}</section>
       ))}
       {slug === "outsource-chiropractic-billing" && <p><Link href="/small-practice-chiropractic-billing">Compare billing costs for a solo or small practice →</Link></p>}
       <h2>{g.question}</h2><p>{g.answer}</p>
-      <Link href={"/blog/"+g.article}>Read the related practice guide →</Link>
+      <Link href={"/blog/"+g.article}>{getPostBySlug(g.article).title} →</Link>
       {slug==="new-chiropractic-practice-billing" && <section className={styles.check}>
         <h2>Is your office ready to bill?</h2>
         <p>Check each item you have confirmed. Bring any unchecked items to your kickoff meeting. Your selections stay on this page.</p>
