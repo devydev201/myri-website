@@ -2,13 +2,13 @@ import "./globals.css";
 import LeadPrefill from "../components/LeadPrefill";
 
 export const metadata = {
-  title: "Remote Chiropractic Billing Services | MYRI Medical Billing",
+  title: "Chiropractic Billing Company | Remote Services | MYRI",
   description:
     "Chiropractic-only billing company in Lake Mary, FL, serving practices remotely. Claims, denials, Medicare compliance, and A/R, inside the EHR you already use.",
   metadataBase: new URL("https://myrimedicalbilling.com"),
   openGraph: {
     images: [{ url: "https://myrimedicalbilling.com/og-image.png", width: 1200, height: 630, alt: "MYRI Medical Billing: chiropractic billing, done right" }],
-    title: "Remote Chiropractic Billing Services | MYRI Medical Billing",
+    title: "Chiropractic Billing Company | Remote Services | MYRI",
     description:
       "Chiropractic-only billing company in Lake Mary, FL, serving practices remotely. Claims, denials, Medicare compliance, and A/R, inside the EHR you already use.",
     url: "https://myrimedicalbilling.com",
@@ -28,9 +28,11 @@ export const viewport = {
 
 const businessSchema = {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
+  "@type": "Organization",
+  "@id": "https://myrimedicalbilling.com/#organization",
   name: "MYRI Medical Billing",
-  alternateName: "MYRI Medical Billing LLC",
+  legalName: "MY Revenue Instant Medical Billing, LLC",
+  alternateName: "MYRI",
   url: "https://myrimedicalbilling.com",
   logo: "https://myrimedicalbilling.com/images/logo.png",
   image: "https://myrimedicalbilling.com/images/logo.png",
@@ -60,12 +62,11 @@ const businessSchema = {
   },
   founder: {
     "@type": "Person",
+    "@id": "https://myrimedicalbilling.com/about#founder",
     name: "Myriangeliz Fraguada",
     jobTitle: "Founder",
     url: "https://myrimedicalbilling.com/about",
   },
-  priceRange: "$$",
-  medicalSpecialty: "Chiropractic",
   knowsAbout: [
     "Chiropractic medical billing",
     "CPT codes 98940-98942",
@@ -84,6 +85,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap"
           rel="stylesheet"

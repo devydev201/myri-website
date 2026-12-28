@@ -1,4 +1,5 @@
 "use client";
+import { billingSource } from "../../lib/billingSource";
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -62,22 +63,28 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const [sendError, setSendError] = useState(false);
+
   async function handleSubmit(e) {
     e.preventDefault();
+    setSendError(false);
     setSubmitting(true);
     const form = e.target;
     const data = new URLSearchParams(new FormData(form));
+    data.set("billing_source", billingSource(window.location.search, "contact"));
     try {
-      await fetch("/__forms.html", {
+      const response = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: data.toString(),
       });
-    } catch (err) {
-      // Netlify Forms can still record the submission even if this fetch
-      // errors client-side (e.g. ad blockers) — proceed to confirmation either way.
+      if (!response.ok) throw new Error("Request failed");
+    } catch {
+      setSendError(true);
+      return;
+    } finally {
+      setSubmitting(false);
     }
-    setSubmitting(false);
     setSubmitted(true);
   }
 
@@ -215,6 +222,7 @@ export default function ContactPage() {
                   <label style={labelStyle}>Tell Us About Your Practice *</label>
                   <textarea aria-label="Tell Us About Your Practice" name="message" required rows={3} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} placeholder="Describe your current billing challenges, what you're hoping to improve, or any questions you have..." />
                 </div>
+                {sendError && <p role="alert" style={{background:"#fff",color:"#962e24",padding:12}}>We couldn’t confirm delivery. Please try again or call (321) 414-1896.</p>}
                 <button type="submit" disabled={submitting} style={{ width: "100%", background: COLORS.teal, color: "#fff", border: "none", padding: 13, borderRadius: 9, fontWeight: 600, fontSize: 14, cursor: submitting ? "default" : "pointer", opacity: submitting ? 0.7 : 1 }}>
                   {submitting ? "Sending..." : "Send Message & Request Free Audit →"}
                 </button>

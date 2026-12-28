@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { COLORS, SITE } from "../lib/tokens";
@@ -7,12 +8,12 @@ const COLS = [
     h: "Services",
     items: [
       { label: "Chiropractic Billing & Coding", href: "/services" },
-      { label: "Denial Management", href: "/services" },
-      { label: "Personal Injury Billing", href: "/services" },
+      { label: "Denial Management", href: "/chiropractic-denial-management" },
+      { label: "Florida PIP Billing", href: "/florida-pip-billing" },
       { label: "Revenue Cycle Management", href: "/rcm" },
       { label: "Insurance Verification", href: "/services" },
       { label: "Claim Submission & Follow-Up", href: "/claims" },
-      { label: "Provider Credentialing", href: "/services" },
+      { label: "Provider Credentialing", href: "/chiropractic-credentialing" },
     ],
   },
   {
@@ -51,7 +52,7 @@ export default function Footer() {
         >
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-              <img
+              <Image loading="lazy"
                 src="/images/logo.png"
                 alt="MYRI Medical Billing Logo"
                 width={51}
@@ -117,10 +118,10 @@ export default function Footer() {
             color: "rgba(255,255,255,.7)",
           }}
         >
-          © 2026 MYRI Medical Billing LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
+          © 2026 MY Revenue Instant Medical Billing, LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
         </div>
         <p style={{ fontSize: 9.5, color: "rgba(255,255,255,.6)", lineHeight: 1.6, marginTop: 14, textAlign: "center" }}>
-          MYRI Medical Billing LLC — Remote Chiropractic Billing Services | Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030 | Phone: (321)
+          MY Revenue Instant Medical Billing, LLC — Remote Chiropractic Billing Services | Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030 | Phone: (321)
           414-1896 | info@myrimedicalbilling.com | Serving chiropractic practices across all 50 states via 100% remote,
           HIPAA-compliant billing. No office visit required. Remote onboarding in 5 business days. Specializing in
           CPT 98940, 98941, 98942, Medicare chiropractic billing, personal injury billing, chiropractic denial
