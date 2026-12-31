@@ -15,7 +15,7 @@ import { COLORS } from "../lib/tokens";
 
 const HOME_STATS = [
   { value: 97, suffix: "%", label: "First-Pass Claim Approval Rate" },
-  { value: 30, suffix: "%", label: "Average Reduction in Claim Denials" },
+  { value: 28, suffix: "%", label: "Average Reduction in Claim Denials" },
   { value: 48, suffix: "hr", label: "Average Claim Submission Time" },
   { value: 24, suffix: "/7", label: "Client Support Available" },
 ];
