@@ -13,7 +13,7 @@ import { COLORS, SITE } from "../../lib/tokens";
 
 const STATS = [
   { value: 97, suffix: "%", label: "First-Pass Claim Approval Rate" },
-  { value: 30, suffix: "%", label: "Average Denial Rate Reduction" },
+  { value: 28, suffix: "%", label: "Average Denial Rate Reduction" },
   { value: 25, suffix: "%", label: "Average Collection Rate Increase" },
   { value: 5, suffix: "", label: "Business Days to Full Onboarding" },
 ];
