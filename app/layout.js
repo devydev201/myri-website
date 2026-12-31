@@ -38,6 +38,7 @@ const businessSchema = {
   image: "https://myrimedicalbilling.com/images/logo.png",
   description:
     "Remote chiropractic medical billing specialists serving practices in all 50 states — claim submission, denial management, personal injury and PIP billing, Medicare compliance, and revenue cycle management. 100% remote, no office visit required.",
+  sameAs: ["https://www.linkedin.com/company/myri-medical-billing"],
   telephone: "+1-321-414-1896",
   email: "info@myrimedicalbilling.com",
   contactPoint: {

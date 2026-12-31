@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Linkedin } from "lucide-react";
 import { COLORS, SITE } from "../lib/tokens";
+import CurrentYear from "./CurrentYear";
 
 const COLS = [
   {
@@ -82,6 +83,18 @@ export default function Footer() {
               </a>
               <span style={{ fontSize: 11.5, color: "rgba(255,255,255,.6)", display: "flex", alignItems: "center", gap: 6 }}><MapPin size={13} color="rgba(255,255,255,.6)" /> Mailing address: {SITE.address}</span>
             </div>
+            <a
+              href={SITE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-linkedin"
+              style={{ marginTop: 16, display: "inline-flex", alignItems: "center", gap: 10, fontSize: 13, fontWeight: 600, color: "#fff", textDecoration: "none" }}
+            >
+              <span style={{ width: 32, height: 32, borderRadius: 6, background: "#0A66C2", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Linkedin size={19} color="#fff" fill="#fff" strokeWidth={1} aria-hidden="true" />
+              </span>
+              Follow MYRI on LinkedIn
+            </a>
           </div>
           {COLS.map((col) => (
             <div key={col.h}>
@@ -120,7 +133,7 @@ export default function Footer() {
             color: "rgba(255,255,255,.7)",
           }}
         >
-          © 2026 MY Revenue Instant Medical Billing, LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
+          © <CurrentYear /> MY Revenue Instant Medical Billing, LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
         </div>
         <div data-nosnippet="">
         <p style={{ fontSize: 9.5, color: "rgba(255,255,255,.6)", lineHeight: 1.6, marginTop: 14, textAlign: "center" }}>
@@ -133,7 +146,7 @@ export default function Footer() {
         </p>
         </div>
       </div>
-      <style dangerouslySetInnerHTML={{ __html: `@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr !important; } .footer-grid > :first-child { grid-column: 1 / -1; } }` }} />
+      <style dangerouslySetInnerHTML={{ __html: `.footer-linkedin:hover { text-decoration: underline !important; } @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr !important; } .footer-grid > :first-child { grid-column: 1 / -1; } }` }} />
     </footer>
   );
 }
