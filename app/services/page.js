@@ -169,7 +169,7 @@ export default function ServicesPage() {
         eyebrow="Comprehensive Chiropractic Billing"
         title="Full-Service Chiropractic Billing That"
         accent="Maximizes Every Dollar"
-        desc="At MYRI Medical Billing, we offer a full spectrum of chiropractic revenue cycle management solutions — designed to improve cash flow, reduce claim denials, and ensure accurate, timely reimbursements for your chiropractic practice."
+        desc="At MYRI Medical Billing, we offer full-service chiropractic medical billing and revenue cycle management, designed to improve cash flow, reduce claim denials, and ensure accurate, timely reimbursements for your chiropractic practice."
         img="/images/services-hero.jpg"
         pos="right 20%"
       />

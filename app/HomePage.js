@@ -236,7 +236,7 @@ export default function HomePage() {
                 fontWeight: 700,
               }}
             >
-              Remote Chiropractic Billing
+              Your Remote Chiropractic Billing Company{" "}
               <br />
               for <em style={{ color: COLORS.mint, fontStyle: "italic" }}>Every Practice,<br />In Every State</em>
             </motion.h1>
@@ -356,7 +356,7 @@ export default function HomePage() {
               MYRI Medical Billing is a <strong style={{ color: COLORS.navy }}>100% remote chiropractic billing company</strong> headquartered
               in Lake Mary, Florida. We focus exclusively on chiropractic practices — which means we know the CPT codes, the Medicare rules,
               the personal injury billing complexities, and the payer-specific denial patterns that cost DC offices thousands in lost revenue
-              every month. And we deliver all of it remotely, from anywhere in the country.
+              every month. Our chiropractic medical billing is handled remotely, from anywhere in the country.
             </p>
             <p style={{ fontSize: 14.5, color: COLORS.gray, lineHeight: 1.82, marginBottom: 22 }}>
               Every chiropractic claim we submit is pre-audited for accuracy, compliance, and completeness before it ever reaches the payer.
