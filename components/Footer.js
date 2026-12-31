@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { COLORS, SITE } from "../lib/tokens";
+import CurrentYear from "./CurrentYear";
 
 const COLS = [
   {
@@ -120,7 +121,7 @@ export default function Footer() {
             color: "rgba(255,255,255,.7)",
           }}
         >
-          © 2026 MY Revenue Instant Medical Billing, LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
+          © <CurrentYear /> MY Revenue Instant Medical Billing, LLC · All rights reserved. · Mailing address: 3311 W Lake Mary Blvd, Lake Mary, FL 32746-6030
         </div>
         <div data-nosnippet="">
         <p style={{ fontSize: 9.5, color: "rgba(255,255,255,.6)", lineHeight: 1.6, marginTop: 14, textAlign: "center" }}>

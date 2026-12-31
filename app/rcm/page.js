@@ -75,8 +75,8 @@ export default function RCMPage() {
       <PageHero
         breadcrumb={<>Home › Revenue Cycle Management</>}
         eyebrow="Chiropractic RCM Specialists"
-        title="Optimize Your Chiropractic Practice's"
-        accent="Financial Performance"
+        title="Chiropractic Revenue Cycle Management"
+        accent="From First Visit to Final Payment"
         desc="At MYRI Medical Billing, we specialize in Revenue Cycle Management (RCM) solutions designed to maximize your chiropractic practice's revenue, reduce claim denials, and improve cash flow — from patient registration to final payment."
         img="/images/rcm-hero.jpg"
         pos="center 20%"
